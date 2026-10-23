@@ -142,7 +142,7 @@ export function Footer() {
                 <Phone size={14} style={{ color: '#10B981', flexShrink: 0 }} /> WhatsApp Quick Chat
               </a>
               <a
-                href="mailto:ktuxai@zohomail.in"
+                href="mailto:ktuxkeerti@zohomail.in"
                 style={{
                   color: '#8E8E93',
                   fontSize: 13,
@@ -154,7 +154,7 @@ export function Footer() {
                 onMouseEnter={(e) => (e.currentTarget.style.color = '#FFFFFF')}
                 onMouseLeave={(e) => (e.currentTarget.style.color = '#8E8E93')}
               >
-                <Mail size={14} style={{ color: '#FFFFFF', flexShrink: 0 }} /> ktuxai@zohomail.in
+                <Mail size={14} style={{ color: '#FFFFFF', flexShrink: 0 }} /> ktuxkeerti@zohomail.in
               </a>
               <span style={{ color: '#8E8E93', fontSize: 13, display: 'flex', alignItems: 'center', gap: 8 }}>
                 <MapPin size={14} style={{ color: '#FFFFFF', flexShrink: 0 }} /> India · Global Delivery
