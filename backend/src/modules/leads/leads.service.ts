@@ -6,10 +6,10 @@ import { recordActivity } from '../../services/activity.service';
 import { enqueueIntegrationEvent } from '../../services/outbox.service';
 import { sendLeadNotification } from '../../services/email.service';
 
-function calculateScore(input: Pick<ILead, 'message' | 'budgetRange' | 'timeline' | 'serviceInterested' | 'company'>) {
+function calculateScore(input: Pick<ILead, 'message' | 'budgetRange' | 'monthlyVideoVolume' | 'timeline' | 'serviceInterested' | 'company'>) {
   const factors: Record<string, number> = {
     serviceFit: Math.min(input.serviceInterested.length * 10, 20),
-    budgetAlignment: input.budgetRange ? 25 : 0,
+    budgetAlignment: input.budgetRange || input.monthlyVideoVolume ? 25 : 0,
     timeline: input.timeline ? 20 : 0,
     company: input.company ? 10 : 0,
     engagement: input.message ? Math.min(Math.ceil(input.message.length / 100) * 5, 25) : 0
@@ -47,7 +47,7 @@ export async function listLeads(query: {
   if (query.from || query.to) filter.createdAt = { ...(query.from ? { $gte: query.from } : {}), ...(query.to ? { $lte: query.to } : {}) };
   if (query.search) {
     const regex = new RegExp(query.search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
-    filter.$or = [{ name: regex }, { email: regex }, { company: regex }, { industry: regex }];
+    filter.$or = [{ name: regex }, { email: regex }, { company: regex }, { website: regex }, { country: regex }, { industry: regex }];
   }
   const skip = (query.page - 1) * query.limit;
   const [data, total] = await Promise.all([

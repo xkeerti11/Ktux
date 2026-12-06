@@ -23,13 +23,34 @@ export async function sendEmail(input: { to: string; subject: string; text: stri
   return true;
 }
 
-export async function sendLeadNotification(lead: { name: string; email: string; source: string; message?: string }): Promise<void> {
+export async function sendLeadNotification(lead: {
+  name: string;
+  email: string;
+  source: string;
+  company?: string;
+  website?: string;
+  country?: string;
+  monthlyVideoVolume?: string;
+  message?: string;
+}): Promise<void> {
   const target = env.ADMIN_EMAIL;
   if (!target) return;
+  const lines = [
+    `Name: ${lead.name}`,
+    `Email: ${lead.email}`,
+    ...(lead.company ? [`Company / Agency: ${lead.company}`] : []),
+    ...(lead.website ? [`Website: ${lead.website}`] : []),
+    ...(lead.country ? [`Country: ${lead.country}`] : []),
+    ...(lead.monthlyVideoVolume ? [`Expected Monthly Videos: ${lead.monthlyVideoVolume}`] : []),
+    `Source: ${lead.source}`,
+    `Message: ${lead.message ?? ''}`
+  ];
   await sendEmail({
     to: target,
-    subject: `New Ktux lead from ${lead.name}`,
-    text: [`Name: ${lead.name}`, `Email: ${lead.email}`, `Source: ${lead.source}`, `Message: ${lead.message ?? ''}`].join('\n')
+    subject: lead.source === 'agency_partnership'
+      ? `New KTUX Agency Partnership Inquiry: ${lead.company ?? lead.name}`
+      : `New Ktux lead from ${lead.name}`,
+    text: lines.join('\n')
   });
 }
 

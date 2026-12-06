@@ -10,6 +10,9 @@ export interface ILead {
   email: string;
   phone?: string;
   company?: string;
+  website?: string;
+  country?: string;
+  monthlyVideoVolume?: string;
   industry?: string;
   serviceInterested: string[];
   budgetRange?: string;
@@ -41,6 +44,9 @@ const schema = new Schema<ILead>({
   email: { type: String, required: true, lowercase: true, trim: true, index: true },
   phone: { type: String, trim: true, maxlength: 40 },
   company: { type: String, trim: true, maxlength: 160 },
+  website: { type: String, trim: true, maxlength: 254 },
+  country: { type: String, trim: true, maxlength: 80 },
+  monthlyVideoVolume: { type: String, trim: true, maxlength: 80 },
   industry: { type: String, trim: true, maxlength: 100 },
   serviceInterested: { type: [String], default: [] },
   budgetRange: { type: String, trim: true },

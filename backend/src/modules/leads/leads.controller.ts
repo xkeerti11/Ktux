@@ -6,7 +6,9 @@ import { stringParam } from '../../utils/request';
 import { validated } from '../../utils/validated';
 
 export async function createLeadController(req: Request, res: Response): Promise<void> {
-  const lead = await createLead(req.body);
+  const leadInput = { ...(req.body as Record<string, unknown>) };
+  delete leadInput.honeypot;
+  const lead = await createLead(leadInput as Parameters<typeof createLead>[0]);
   res.status(201).json({ success: true, data: lead });
 }
 

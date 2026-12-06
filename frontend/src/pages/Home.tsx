@@ -1359,6 +1359,46 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── Subtle White-Label Agency Partnership CTA ── */}
+      <section
+        style={{
+          background: '#050507',
+          padding: 'clamp(44px, 6vw, 72px) 0',
+          borderTop: '1px solid rgba(255, 255, 255, 0.06)',
+        }}
+      >
+        <div className="site-container" style={{ maxWidth: 1200, margin: '0 auto' }}>
+          <div
+            style={{
+              background:
+                'radial-gradient(circle at 88% 20%, rgba(201, 162, 39, 0.12), transparent 50%), #0C0C10',
+              border: '1px solid rgba(201, 162, 39, 0.3)',
+              borderRadius: 24,
+              padding: 'clamp(24px, 4vw, 40px)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: 24,
+            }}
+          >
+            <div style={{ maxWidth: 640, display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <span className="eyebrow">White-Label Creative Production</span>
+              <h2 style={{ fontSize: 'clamp(24px, 3.6vw, 34px)', fontWeight: 800, color: '#FFFFFF', lineHeight: 1.18 }}>
+                Running a Marketing or E-Commerce Agency?
+              </h2>
+              <p style={{ color: '#A1A1AA', fontSize: 15, lineHeight: 1.65 }}>
+                Partner with KTUX behind the scenes for AI UGC-style video ads, product demonstrations, and creative
+                variations—while your agency retains full client ownership and campaign control.
+              </p>
+            </div>
+            <Link to="/agency-partnership" className="button-white">
+              For Agencies — Explore Partnership <ArrowUpRight size={14} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ── 12. CTA Section (PRD Section 1.8) ── */}
       <section
         style={{

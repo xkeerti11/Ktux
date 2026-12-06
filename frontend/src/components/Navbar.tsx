@@ -9,6 +9,7 @@ const LINKS: readonly NavItem[] = [
   { label: 'Services', href: '/services' },
   { label: 'Work', href: '/portfolio' },
   { label: 'Process', href: '/services' },
+  { label: 'For Agencies', href: '/agency-partnership' },
   { label: 'About', href: '/about' },
   { label: 'Journal', href: '/blog' },
   { label: 'Contact', href: '/contact' },
@@ -86,7 +87,7 @@ export function Navbar() {
           className="hide-on-mobile"
           style={{
             alignItems: 'center',
-            gap: 22,
+            gap: 'clamp(12px, 1.5vw, 20px)',
           }}
         >
           {LINKS.map((link) =>
@@ -185,6 +186,7 @@ export function Navbar() {
                   fontSize: 13,
                   fontWeight: 600,
                   textDecoration: 'none',
+                  whiteSpace: 'nowrap',
                   transition: 'color 0.2s',
                 })}
                 onMouseEnter={(e) => (e.currentTarget.style.color = '#FFFFFF')}

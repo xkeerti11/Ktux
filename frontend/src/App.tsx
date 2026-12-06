@@ -21,6 +21,7 @@ const CaseStudies = lazy(() => import('./pages/CaseStudies'));
 const CaseStudyDetail = lazy(() => import('./pages/CaseStudyDetail'));
 const About = lazy(() => import('./pages/About'));
 const Pricing = lazy(() => import('./pages/Pricing'));
+const AgencyPartnership = lazy(() => import('./pages/AgencyPartnership'));
 const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const Contact = lazy(() => import('./pages/Contact'));
@@ -71,6 +72,7 @@ const router = createBrowserRouter([
       { path: 'case-studies/:slug', element: <Suspense fallback={<PageLoader />}><CaseStudyDetail /></Suspense> },
       { path: 'about', element: <Suspense fallback={<PageLoader />}><About /></Suspense> },
       { path: 'pricing', element: <Suspense fallback={<PageLoader />}><Pricing /></Suspense> },
+      { path: 'agency-partnership', element: <Suspense fallback={<PageLoader />}><AgencyPartnership /></Suspense> },
       { path: 'blog', element: <Suspense fallback={<PageLoader />}><Blog /></Suspense> },
       { path: 'blog/:slug', element: <Suspense fallback={<PageLoader />}><BlogPost /></Suspense> },
       { path: 'contact', element: <Suspense fallback={<PageLoader />}><Contact /></Suspense> },
