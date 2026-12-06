@@ -1392,8 +1392,12 @@ export default function Home() {
                 variations—while your agency retains full client ownership and campaign control.
               </p>
             </div>
-            <Link to="/agency-partnership" className="button-white">
-              For Agencies — Explore Partnership <ArrowUpRight size={14} />
+            <Link
+              to="/agency-partnership"
+              className="button-white"
+              style={{ maxWidth: '100%', whiteSpace: 'normal', textAlign: 'center', lineHeight: 1.3 }}
+            >
+              For Agencies — Explore Partnership <ArrowUpRight size={14} style={{ flexShrink: 0 }} />
             </Link>
           </div>
         </div>

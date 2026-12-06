@@ -14,6 +14,7 @@ import {
   Layers,
   Lock,
   PenTool,
+  Play,
   ShieldCheck,
   Sparkles,
   Users,
@@ -40,16 +41,27 @@ const SERVICE_ICONS = [Video, Layers, Film, PenTool, Copy] as const;
 export default function AgencyPartnership() {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const [inquiryIntent, setInquiryIntent] = useState<'partnership' | 'pilot'>('partnership');
+  const [focusPulse, setFocusPulse] = useState(0);
   const faqBaseId = useId();
 
   const scrollToSection = (id: string, intent?: 'partnership' | 'pilot') => {
     if (intent) {
       setInquiryIntent(intent);
+      setFocusPulse((prev) => prev + 1);
     }
     const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (!target) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const navbarOffset = 88;
+    const targetTop = target.getBoundingClientRect().top + window.scrollY - navbarOffset;
+
+    window.scrollTo({
+      top: Math.max(0, targetTop),
+      behavior: prefersReduced ? 'auto' : 'smooth',
+    });
   };
 
   const jsonLd = {
@@ -109,7 +121,7 @@ export default function AgencyPartnership() {
       <section
         style={{
           position: 'relative',
-          paddingTop: 'clamp(116px, 15vw, 176px)',
+          paddingTop: 'clamp(112px, 15vw, 176px)',
           paddingBottom: 'clamp(64px, 8vw, 108px)',
           background:
             'radial-gradient(circle at 78% 18%, rgba(201, 162, 39, 0.08), transparent 44%), radial-gradient(circle at 18% 55%, rgba(255, 255, 255, 0.04), transparent 48%), #050507',
@@ -127,7 +139,7 @@ export default function AgencyPartnership() {
 
               <h1
                 style={{
-                  fontSize: 'clamp(36px, 5.4vw, 64px)',
+                  fontSize: 'clamp(34px, 5.4vw, 64px)',
                   fontWeight: 900,
                   letterSpacing: '-0.04em',
                   lineHeight: 1.07,
@@ -157,14 +169,14 @@ export default function AgencyPartnership() {
                 <button
                   type="button"
                   onClick={() => scrollToSection('our-work')}
-                  className="button-white"
+                  className="button-white mobile-btn-full"
                 >
                   Explore Our Work <ArrowDown size={14} />
                 </button>
                 <button
                   type="button"
                   onClick={() => scrollToSection('partnership-inquiry', 'partnership')}
-                  className="button-glass-play"
+                  className="button-glass-play mobile-btn-full"
                 >
                   Start a Partnership <ArrowRight size={14} />
                 </button>
@@ -185,7 +197,7 @@ export default function AgencyPartnership() {
                 }}
               >
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, color: '#E4E4E7', fontWeight: 600 }}>
-                  <ShieldCheck size={15} style={{ color: '#C9A227' }} />
+                  <ShieldCheck size={15} style={{ color: '#C9A227', flexShrink: 0 }} />
                   Built for US &amp; UK Agencies (2–50 Employees)
                 </span>
                 <span>You keep strategy, client ownership, and campaign management.</span>
@@ -198,7 +210,7 @@ export default function AgencyPartnership() {
                 background: 'linear-gradient(160deg, rgba(20, 20, 26, 0.9) 0%, rgba(10, 10, 14, 0.95) 100%)',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
                 borderRadius: 24,
-                padding: 'clamp(16px, 2.5vw, 22px)',
+                padding: 'clamp(14px, 2.5vw, 22px)',
                 boxShadow: '0 30px 70px rgba(0, 0, 0, 0.65)',
               }}
             >
@@ -207,7 +219,7 @@ export default function AgencyPartnership() {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  marginBottom: 14,
+                  marginBottom: 16,
                   gap: 10,
                 }}
               >
@@ -220,50 +232,36 @@ export default function AgencyPartnership() {
                   style={{
                     background: 'transparent',
                     border: 'none',
-                    color: '#A1A1AA',
+                    color: '#E4E4E7',
                     fontSize: 12,
                     fontWeight: 600,
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 4,
-                    padding: 0,
+                    padding: '4px 0',
                   }}
                 >
                   Watch Demos <ArrowDown size={12} />
                 </button>
               </div>
 
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-                  gap: 10,
-                  alignItems: 'end',
-                }}
-              >
+              <div className="agency-hero-triptych">
                 {CONCEPT_DEMOS.map((demo, index) => (
                   <button
                     key={demo.id}
                     type="button"
-                    onClick={() => scrollToSection('our-work')}
+                    onClick={() => scrollToSection(demo.id)}
                     aria-label={`Jump to ${demo.title} (${demo.category} Concept Demo)`}
+                    className={`agency-hero-thumb ${index === 1 ? 'agency-hero-thumb--center' : ''}`}
                     style={{
-                      position: 'relative',
-                      aspectRatio: '9 / 16',
-                      borderRadius: 16,
-                      overflow: 'hidden',
                       border:
                         index === 1
                           ? '1px solid rgba(201, 162, 39, 0.55)'
-                          : '1px solid rgba(255, 255, 255, 0.12)',
-                      background: '#08080B',
-                      padding: 0,
-                      transform: index === 1 ? 'translateY(-6px)' : 'none',
+                          : '1px solid rgba(255, 255, 255, 0.14)',
                       boxShadow:
                         index === 1
                           ? '0 18px 36px rgba(0, 0, 0, 0.75)'
                           : '0 12px 24px rgba(0, 0, 0, 0.45)',
-                      textAlign: 'left',
                     }}
                   >
                     <ImageWithFallback
@@ -273,7 +271,7 @@ export default function AgencyPartnership() {
                         width: '100%',
                         height: '100%',
                         objectFit: 'cover',
-                        filter: 'brightness(0.84)',
+                        filter: 'brightness(0.8)',
                       }}
                     />
                     <div
@@ -281,29 +279,49 @@ export default function AgencyPartnership() {
                         position: 'absolute',
                         inset: 0,
                         background:
-                          'linear-gradient(180deg, rgba(5,5,7,0.5) 0%, rgba(5,5,7,0.08) 42%, rgba(5,5,7,0.92) 100%)',
+                          'linear-gradient(180deg, rgba(5,5,7,0.52) 0%, rgba(5,5,7,0.08) 42%, rgba(5,5,7,0.92) 100%)',
                         display: 'flex',
                         flexDirection: 'column',
                         justifyContent: 'space-between',
-                        padding: 10,
+                        padding: 'clamp(7px, 1.4vw, 10px)',
                       }}
                     >
                       <span
-                        className="mono"
+                        className="mono agency-hero-thumb-badge"
                         style={{
                           alignSelf: 'flex-start',
                           fontSize: 9,
                           fontWeight: 700,
                           color: '#FAFAF8',
-                          background: 'rgba(12, 12, 16, 0.8)',
+                          background: 'rgba(12, 12, 16, 0.85)',
                           border: '1px solid rgba(255, 255, 255, 0.14)',
                           borderRadius: 999,
                           padding: '3px 7px',
-                          letterSpacing: '0.06em',
+                          letterSpacing: '0.05em',
                         }}
                       >
                         Concept Demo
                       </span>
+
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          alignSelf: 'center',
+                          width: 'clamp(28px, 4vw, 36px)',
+                          height: 'clamp(28px, 4vw, 36px)',
+                          borderRadius: '50%',
+                          background: 'rgba(12, 12, 16, 0.72)',
+                          border: '1px solid rgba(201, 162, 39, 0.55)',
+                          color: '#FAFAF8',
+                          display: 'grid',
+                          placeItems: 'center',
+                          backdropFilter: 'blur(8px)',
+                          WebkitBackdropFilter: 'blur(8px)',
+                        }}
+                      >
+                        <Play size={13} fill="#FAFAF8" style={{ marginLeft: 1 }} />
+                      </span>
+
                       <div>
                         <span
                           className="mono"
@@ -311,8 +329,11 @@ export default function AgencyPartnership() {
                             display: 'block',
                             fontSize: 9,
                             color: '#C9A227',
-                            letterSpacing: '0.08em',
+                            letterSpacing: '0.07em',
                             textTransform: 'uppercase',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            whiteSpace: 'nowrap',
                           }}
                         >
                           {demo.category}
@@ -320,11 +341,11 @@ export default function AgencyPartnership() {
                         <span
                           style={{
                             display: 'block',
-                            fontSize: 11,
+                            fontSize: 'clamp(10px, 1.3vw, 11.5px)',
                             fontWeight: 700,
                             color: '#FFFFFF',
                             lineHeight: 1.25,
-                            marginTop: 3,
+                            marginTop: 2,
                           }}
                         >
                           {demo.demoNumber}
@@ -345,7 +366,7 @@ export default function AgencyPartnership() {
         style={{
           scrollMarginTop: 92,
           background: '#07070A',
-          padding: 'clamp(76px, 9vw, 120px) 0',
+          padding: 'clamp(72px, 9vw, 120px) 0',
           borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
         }}
       >
@@ -380,11 +401,14 @@ export default function AgencyPartnership() {
             {CONCEPT_DEMOS.map((demo, idx) => (
               <SectionReveal key={demo.id} delay={idx * 0.06}>
                 <article
+                  id={demo.id}
+                  className="agency-card"
                   style={{
+                    scrollMarginTop: 100,
                     background: '#0C0C10',
                     border: '1px solid rgba(255, 255, 255, 0.09)',
                     borderRadius: 24,
-                    padding: 18,
+                    padding: 'clamp(14px, 2vw, 18px)',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: 16,
@@ -392,7 +416,7 @@ export default function AgencyPartnership() {
                   }}
                 >
                   {/* Header Metadata */}
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
                     <span
                       className="mono"
                       style={{
@@ -456,6 +480,7 @@ export default function AgencyPartnership() {
                         paddingTop: 12,
                         marginTop: 4,
                         borderTop: '1px solid rgba(255, 255, 255, 0.06)',
+                        gap: 10,
                       }}
                     >
                       <span className="mono" style={{ fontSize: 11, color: '#71717A' }}>
@@ -490,7 +515,7 @@ export default function AgencyPartnership() {
       <section
         style={{
           background: '#050507',
-          padding: 'clamp(76px, 9vw, 120px) 0',
+          padding: 'clamp(72px, 9vw, 120px) 0',
           borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
         }}
       >
@@ -514,12 +539,12 @@ export default function AgencyPartnership() {
               return (
                 <article
                   key={service.title}
-                  className="agency-service-card"
+                  className="agency-service-card agency-card"
                   style={{
                     background: '#0C0C10',
                     border: '1px solid rgba(255, 255, 255, 0.08)',
                     borderRadius: 24,
-                    padding: 28,
+                    padding: 'clamp(22px, 3vw, 28px)',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: 16,
@@ -535,6 +560,7 @@ export default function AgencyPartnership() {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
+                      gap: 12,
                     }}
                   >
                     <div
@@ -547,11 +573,12 @@ export default function AgencyPartnership() {
                         color: '#C9A227',
                         display: 'grid',
                         placeItems: 'center',
+                        flexShrink: 0,
                       }}
                     >
                       <Icon size={20} />
                     </div>
-                    <div style={{ textAlign: 'right' }}>
+                    <div style={{ textAlign: 'right', minWidth: 0 }}>
                       <span className="mono" style={{ display: 'block', fontSize: 10, color: '#71717A', letterSpacing: '0.08em' }}>
                         CAPABILITY {service.number}
                       </span>
@@ -599,6 +626,7 @@ export default function AgencyPartnership() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 6,
+                padding: '6px 12px',
               }}
             >
               Explore our broader AI UGC Ads overview <ArrowUpRight size={14} />
@@ -611,7 +639,7 @@ export default function AgencyPartnership() {
       <section
         style={{
           background: '#07070A',
-          padding: 'clamp(76px, 9vw, 120px) 0',
+          padding: 'clamp(72px, 9vw, 120px) 0',
           borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
         }}
       >
@@ -629,15 +657,16 @@ export default function AgencyPartnership() {
             </div>
           </SectionReveal>
 
-          <div className="agency-split-grid">
+          <div className="agency-2col-grid">
             {PARTNER_CATEGORIES.map((category) => (
               <article
                 key={category.title}
+                className="agency-card"
                 style={{
                   background: '#0C0C10',
                   border: '1px solid rgba(255, 255, 255, 0.08)',
                   borderRadius: 24,
-                  padding: 28,
+                  padding: 'clamp(22px, 3vw, 28px)',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: 14,
@@ -654,6 +683,7 @@ export default function AgencyPartnership() {
                       display: 'grid',
                       placeItems: 'center',
                       color: '#FFFFFF',
+                      flexShrink: 0,
                     }}
                   >
                     <Building2 size={18} />
@@ -665,6 +695,7 @@ export default function AgencyPartnership() {
                       color: '#C9A227',
                       letterSpacing: '0.08em',
                       textTransform: 'uppercase',
+                      textAlign: 'right',
                     }}
                   >
                     {category.focusTag}
@@ -696,14 +727,14 @@ export default function AgencyPartnership() {
       <section
         style={{
           background: '#050507',
-          padding: 'clamp(76px, 9vw, 120px) 0',
+          padding: 'clamp(72px, 9vw, 120px) 0',
           borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
         }}
       >
         <div className="site-container" style={{ maxWidth: 1200, margin: '0 auto' }}>
           <div className="agency-split-grid" style={{ alignItems: 'start', gap: 'clamp(28px, 5vw, 52px)' }}>
             {/* Left Heading + Confidentiality Commitment */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+            <div className="agency-sticky-col" style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
               <span className="eyebrow">Why Partner With KTUX</span>
               <h2 style={{ fontSize: 'clamp(30px, 4.5vw, 48px)', fontWeight: 800, color: '#FAFAF8' }}>
                 Expand Your Creative Production{' '}
@@ -750,6 +781,7 @@ export default function AgencyPartnership() {
               {WHY_KTUX_POINTS.map((point) => (
                 <div
                   key={point.title}
+                  className="agency-card"
                   style={{
                     background: '#0C0C10',
                     border: '1px solid rgba(255, 255, 255, 0.08)',
@@ -791,7 +823,7 @@ export default function AgencyPartnership() {
       <section
         style={{
           background: '#07070A',
-          padding: 'clamp(76px, 9vw, 120px) 0',
+          padding: 'clamp(72px, 9vw, 120px) 0',
           borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
         }}
       >
@@ -814,6 +846,7 @@ export default function AgencyPartnership() {
             {WORKFLOW_STEPS.map((step) => (
               <div
                 key={step.step}
+                className="agency-card"
                 style={{
                   background: '#0C0C10',
                   border: '1px solid rgba(255, 255, 255, 0.08)',
@@ -855,20 +888,20 @@ export default function AgencyPartnership() {
           </div>
 
           {/* Responsibility Distinction */}
-          <div className="agency-split-grid" style={{ marginTop: 28 }}>
+          <div className="agency-2col-grid" style={{ marginTop: 28 }}>
             <div
               style={{
                 background: '#0C0C10',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
                 borderRadius: 22,
-                padding: 28,
+                padding: 'clamp(22px, 3vw, 28px)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 14,
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <Users size={18} style={{ color: '#FFFFFF' }} />
+                <Users size={18} style={{ color: '#FFFFFF', flexShrink: 0 }} />
                 <h3 style={{ fontSize: 19, fontWeight: 800, color: '#FFFFFF' }}>Agency Responsibilities</h3>
               </div>
               <p style={{ color: '#8E8E93', fontSize: 13.5, lineHeight: 1.6 }}>
@@ -889,14 +922,14 @@ export default function AgencyPartnership() {
                 background: 'linear-gradient(155deg, rgba(201, 162, 39, 0.08) 0%, #0C0C10 100%)',
                 border: '1px solid rgba(201, 162, 39, 0.35)',
                 borderRadius: 22,
-                padding: 28,
+                padding: 'clamp(22px, 3vw, 28px)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 14,
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <Sparkles size={18} style={{ color: '#C9A227' }} />
+                <Sparkles size={18} style={{ color: '#C9A227', flexShrink: 0 }} />
                 <h3 style={{ fontSize: 19, fontWeight: 800, color: '#FFFFFF' }}>KTUX Responsibilities</h3>
               </div>
               <p style={{ color: '#A1A1AA', fontSize: 13.5, lineHeight: 1.6 }}>
@@ -919,7 +952,7 @@ export default function AgencyPartnership() {
       <section
         style={{
           background: '#050507',
-          padding: 'clamp(76px, 9vw, 120px) 0',
+          padding: 'clamp(72px, 9vw, 120px) 0',
           borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
         }}
       >
@@ -930,7 +963,7 @@ export default function AgencyPartnership() {
                 'radial-gradient(circle at 85% 15%, rgba(201, 162, 39, 0.14), transparent 50%), #0C0C10',
               border: '1px solid rgba(201, 162, 39, 0.4)',
               borderRadius: 28,
-              padding: 'clamp(28px, 5vw, 52px)',
+              padding: 'clamp(24px, 5vw, 52px)',
               boxShadow: '0 28px 70px rgba(0, 0, 0, 0.65)',
             }}
           >
@@ -953,7 +986,7 @@ export default function AgencyPartnership() {
                   <button
                     type="button"
                     onClick={() => scrollToSection('partnership-inquiry', 'pilot')}
-                    className="button-white"
+                    className="button-white mobile-btn-full"
                     style={{ minHeight: 48 }}
                   >
                     Request a Pilot Quote <ArrowRight size={15} />
@@ -967,7 +1000,7 @@ export default function AgencyPartnership() {
                   background: '#14141A',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
                   borderRadius: 20,
-                  padding: 26,
+                  padding: 'clamp(20px, 3vw, 26px)',
                 }}
               >
                 <span
@@ -1033,7 +1066,7 @@ export default function AgencyPartnership() {
       <section
         style={{
           background: '#07070A',
-          padding: 'clamp(76px, 9vw, 120px) 0',
+          padding: 'clamp(72px, 9vw, 120px) 0',
           borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
         }}
       >
@@ -1055,6 +1088,7 @@ export default function AgencyPartnership() {
             {PARTNERSHIP_MODELS.map((model, idx) => (
               <article
                 key={model.title}
+                className={`agency-card ${idx === 1 ? 'agency-card--highlight' : ''}`}
                 style={{
                   background: '#0C0C10',
                   border:
@@ -1062,7 +1096,7 @@ export default function AgencyPartnership() {
                       ? '1px solid rgba(201, 162, 39, 0.45)'
                       : '1px solid rgba(255, 255, 255, 0.08)',
                   borderRadius: 24,
-                  padding: 30,
+                  padding: 'clamp(22px, 3vw, 30px)',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: 14,
@@ -1110,13 +1144,13 @@ export default function AgencyPartnership() {
       <section
         style={{
           background: '#050507',
-          padding: 'clamp(76px, 9vw, 120px) 0',
+          padding: 'clamp(72px, 9vw, 120px) 0',
           borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
         }}
       >
         <div className="site-container" style={{ maxWidth: 1120, margin: '0 auto' }}>
           <div className="agency-split-grid" style={{ alignItems: 'start', gap: 'clamp(28px, 5vw, 52px)' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <div className="agency-sticky-col" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <span className="eyebrow">Agency FAQ</span>
               <h2 style={{ fontSize: 'clamp(30px, 4.4vw, 46px)', fontWeight: 800, color: '#FAFAF8' }}>
                 Clear Answers Before You Brief Us.
@@ -1142,6 +1176,7 @@ export default function AgencyPartnership() {
                         : '1px solid rgba(255, 255, 255, 0.08)',
                       borderRadius: 16,
                       overflow: 'hidden',
+                      transition: 'background-color 0.25s ease, border-color 0.25s ease',
                     }}
                   >
                     <h3 style={{ margin: 0, fontSize: 15 }}>
@@ -1153,7 +1188,8 @@ export default function AgencyPartnership() {
                         onClick={() => setActiveFaq(isOpen ? null : index)}
                         style={{
                           width: '100%',
-                          padding: '18px 20px',
+                          minHeight: 56,
+                          padding: '16px 20px',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between',
@@ -1170,25 +1206,30 @@ export default function AgencyPartnership() {
                         <span>{faq.question}</span>
                         <ChevronDown
                           size={16}
+                          aria-hidden="true"
                           style={{
                             transform: isOpen ? 'rotate(180deg)' : 'none',
-                            transition: 'transform 0.2s ease',
+                            transition: 'transform 0.25s ease',
                             color: isOpen ? '#C9A227' : '#8E8E93',
                             flexShrink: 0,
                           }}
                         />
                       </button>
                     </h3>
-                    {isOpen && (
-                      <div
-                        id={panelId}
-                        role="region"
-                        aria-labelledby={buttonId}
-                        style={{ padding: '0 20px 20px', color: '#E4E4E7', fontSize: 14, lineHeight: 1.7 }}
-                      >
-                        {faq.answer}
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={buttonId}
+                      aria-hidden={!isOpen}
+                      className="agency-faq-panel"
+                      data-open={isOpen}
+                    >
+                      <div className="agency-faq-inner">
+                        <div style={{ padding: '0 20px 20px', color: '#E4E4E7', fontSize: 14, lineHeight: 1.7 }}>
+                          {faq.answer}
+                        </div>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}
@@ -1203,7 +1244,7 @@ export default function AgencyPartnership() {
         style={{
           scrollMarginTop: 92,
           background: '#07070A',
-          padding: 'clamp(76px, 9vw, 120px) 0',
+          padding: 'clamp(72px, 9vw, 120px) 0',
           borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
         }}
       >
@@ -1260,6 +1301,7 @@ export default function AgencyPartnership() {
             {/* Right Interactive Form */}
             <AgencyInquiryForm
               inquiryIntent={inquiryIntent}
+              focusPulse={focusPulse}
               onClearPilotIntent={() => setInquiryIntent('partnership')}
             />
           </div>
@@ -1271,7 +1313,7 @@ export default function AgencyPartnership() {
         style={{
           background:
             'radial-gradient(circle at 50% 25%, rgba(201, 162, 39, 0.1), transparent 58%), #050507',
-          padding: 'clamp(84px, 11vw, 132px) 0',
+          padding: 'clamp(80px, 11vw, 132px) 0',
           textAlign: 'center',
         }}
       >
@@ -1293,11 +1335,11 @@ export default function AgencyPartnership() {
           <p style={{ color: '#A1A1AA', fontSize: 'clamp(15px, 2vw, 18px)', lineHeight: 1.7, maxWidth: 540 }}>
             Let’s help your agency deliver more creative possibilities for the brands you manage.
           </p>
-          <div style={{ marginTop: 8 }}>
+          <div style={{ marginTop: 8, width: '100%', display: 'flex', justifyContent: 'center' }}>
             <button
               type="button"
               onClick={() => scrollToSection('partnership-inquiry', 'partnership')}
-              className="button-white"
+              className="button-white mobile-btn-full"
               style={{ minHeight: 50, paddingInline: 28, fontSize: 14 }}
             >
               Start an Agency Partnership <ArrowRight size={15} />

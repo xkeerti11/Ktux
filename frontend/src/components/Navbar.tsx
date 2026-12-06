@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowUpRight, ChevronDown, Menu, X, Sparkles } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { KtuxLogo } from './KtuxLogo';
 
 type NavItem = { label: string; href: string; children?: readonly (readonly [string, string])[] };
@@ -20,6 +20,7 @@ export function Navbar() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 20);
@@ -32,8 +33,34 @@ export function Navbar() {
     setServicesOpen(false);
   }, [location.pathname]);
 
+  useEffect(() => {
+    if (!open) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+      }
+    };
+
+    const handleClickOutside = (event: MouseEvent | TouchEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('touchstart', handleClickOutside, { passive: true });
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+    };
+  }, [open]);
+
   return (
     <header
+      ref={headerRef}
       style={{
         position: 'fixed',
         top: 0,
@@ -54,11 +81,13 @@ export function Navbar() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          background: scrolled ? 'rgba(10, 10, 14, 0.9)' : 'rgba(12, 12, 16, 0.75)',
+          gap: 12,
+          background: scrolled ? 'rgba(10, 10, 14, 0.92)' : 'rgba(12, 12, 16, 0.78)',
           border: '1px solid rgba(255, 255, 255, 0.1)',
           borderRadius: 999,
           padding: 'clamp(6px, 1.5vw, 8px) clamp(12px, 2vw, 20px)',
           backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
           boxShadow: scrolled ? '0 15px 35px rgba(0,0,0,0.6)' : '0 10px 25px rgba(0,0,0,0.3)',
           transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
           pointerEvents: 'auto',
@@ -75,6 +104,7 @@ export function Navbar() {
             gap: 10,
             textDecoration: 'none',
             color: '#FFFFFF',
+            flexShrink: 0,
           }}
           aria-label="KTUX Home"
         >
@@ -84,10 +114,12 @@ export function Navbar() {
 
         {/* Center Nav Links */}
         <nav
+          aria-label="Primary Navigation"
           className="hide-on-mobile"
           style={{
             alignItems: 'center',
-            gap: 'clamp(12px, 1.5vw, 20px)',
+            gap: 'clamp(10px, 1.35vw, 20px)',
+            minWidth: 0,
           }}
         >
           {LINKS.map((link) =>
@@ -99,6 +131,7 @@ export function Navbar() {
                 onMouseLeave={() => setServicesOpen(false)}
               >
                 <button
+                  type="button"
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -106,10 +139,11 @@ export function Navbar() {
                     background: 'transparent',
                     border: 'none',
                     color: '#A1A1AA',
-                    fontSize: 13,
+                    fontSize: 'clamp(12px, 1vw, 13px)',
                     fontWeight: 600,
                     cursor: 'pointer',
                     padding: '6px 0',
+                    whiteSpace: 'nowrap',
                     transition: 'color 0.2s',
                   }}
                   onMouseEnter={(e) => (e.currentTarget.style.color = '#FFFFFF')}
@@ -183,7 +217,7 @@ export function Navbar() {
                 end={link.href === '/'}
                 style={({ isActive }) => ({
                   color: isActive ? '#FFFFFF' : '#A1A1AA',
-                  fontSize: 13,
+                  fontSize: 'clamp(12px, 1vw, 13px)',
                   fontWeight: 600,
                   textDecoration: 'none',
                   whiteSpace: 'nowrap',
@@ -191,7 +225,8 @@ export function Navbar() {
                 })}
                 onMouseEnter={(e) => (e.currentTarget.style.color = '#FFFFFF')}
                 onMouseLeave={(e) => {
-                  const isCurrent = link.href === '/' ? location.pathname === '/' : location.pathname.startsWith(link.href);
+                  const isCurrent =
+                    link.href === '/' ? location.pathname === '/' : location.pathname.startsWith(link.href);
                   if (!isCurrent) {
                     e.currentTarget.style.color = '#A1A1AA';
                   }
@@ -204,12 +239,12 @@ export function Navbar() {
         </nav>
 
         {/* Right CTA Actions */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
           <Link
             to="/book-consultation"
             className="button-white hide-on-mobile"
             style={{
-              padding: '8px 18px',
+              padding: '8px 16px',
               borderRadius: 999,
               fontSize: 12,
               fontWeight: 700,
@@ -217,16 +252,20 @@ export function Navbar() {
               alignItems: 'center',
               gap: 6,
               minHeight: 36,
+              whiteSpace: 'nowrap',
             }}
           >
             Book a Free Consultation <ArrowUpRight size={14} />
           </Link>
 
-          {/* Mobile Hamburger Toggle with 44px tap target */}
+          {/* Mobile/Tablet Hamburger Toggle with 44px tap target */}
           <button
+            type="button"
             className="show-on-mobile"
-            onClick={() => setOpen(!open)}
-            aria-label="Toggle Menu"
+            onClick={() => setOpen((prev) => !prev)}
+            aria-label={open ? 'Close Menu' : 'Open Menu'}
+            aria-expanded={open}
+            aria-controls="ktux-mobile-nav"
             style={{
               background: 'transparent',
               border: 'none',
@@ -244,96 +283,125 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile / Tablet Drawer Menu */}
       {open && (
-        <div
+        <nav
+          id="ktux-mobile-nav"
+          aria-label="Mobile Navigation"
           style={{
             position: 'absolute',
             top: 'clamp(58px, 10vw, 72px)',
             left: 12,
             right: 12,
-            background: '#0D0D11',
+            background: 'rgba(13, 13, 17, 0.98)',
+            backdropFilter: 'blur(20px)',
+            WebkitBackdropFilter: 'blur(20px)',
             border: '1px solid rgba(255, 255, 255, 0.14)',
             borderRadius: 20,
-            padding: '20px 20px',
+            padding: '16px 20px 20px',
             display: 'flex',
             flexDirection: 'column',
-            gap: 6,
+            gap: 4,
             pointerEvents: 'auto',
             boxShadow: '0 20px 50px rgba(0,0,0,0.95)',
             maxHeight: 'calc(100dvh - 85px)',
             overflowY: 'auto',
+            WebkitOverflowScrolling: 'touch',
             zIndex: 1001,
           }}
         >
-          {LINKS.map((link) => (
-            <div key={link.label}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <Link
-                  to={link.href}
-                  onClick={() => setOpen(false)}
-                  style={{
-                    color: '#FFFFFF',
-                    fontSize: 16,
-                    fontWeight: 700,
-                    textDecoration: 'none',
-                    padding: '10px 0',
-                    flex: 1,
-                  }}
-                >
-                  {link.label}
-                </Link>
-                {link.children && (
-                  <button
-                    onClick={() => setServicesOpen(!servicesOpen)}
+          {LINKS.map((link) => {
+            const isCurrent =
+              link.href === '/'
+                ? location.pathname === '/'
+                : location.pathname.startsWith(link.href) && link.label !== 'Process';
+            return (
+              <div key={link.label}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <Link
+                    to={link.href}
+                    onClick={() => setOpen(false)}
                     style={{
-                      background: 'rgba(255,255,255,0.06)',
-                      border: 'none',
-                      color: '#A1A1AA',
-                      width: 36,
-                      height: 36,
-                      borderRadius: 8,
-                      display: 'grid',
-                      placeItems: 'center',
-                      cursor: 'pointer',
+                      color: isCurrent ? '#C9A227' : '#FFFFFF',
+                      fontSize: 16,
+                      fontWeight: 700,
+                      textDecoration: 'none',
+                      padding: '11px 0',
+                      flex: 1,
+                      minHeight: 44,
+                      display: 'flex',
+                      alignItems: 'center',
                     }}
-                    aria-label="Toggle sub-services"
                   >
-                    <ChevronDown size={16} style={{ transform: servicesOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
-                  </button>
-                )}
-              </div>
-
-              {/* Mobile Services Sub-items */}
-              {link.children && servicesOpen && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 6, paddingLeft: 14, paddingBottom: 8, borderLeft: '2px solid rgba(201,162,39,0.3)', margin: '4px 0 8px 4px' }}>
-                  {link.children.map(([childLabel, childHref]) => (
-                    <Link
-                      key={childHref}
-                      to={childHref}
-                      onClick={() => setOpen(false)}
+                    {link.label}
+                  </Link>
+                  {link.children && (
+                    <button
+                      type="button"
+                      onClick={() => setServicesOpen(!servicesOpen)}
                       style={{
+                        background: 'rgba(255,255,255,0.06)',
+                        border: 'none',
                         color: '#A1A1AA',
-                        fontSize: 14,
-                        fontWeight: 500,
-                        textDecoration: 'none',
-                        padding: '6px 0',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
+                        width: 40,
+                        height: 40,
+                        borderRadius: 8,
+                        display: 'grid',
+                        placeItems: 'center',
+                        cursor: 'pointer',
                       }}
+                      aria-label="Toggle sub-services"
+                      aria-expanded={servicesOpen}
                     >
-                      {childLabel}
-                      <ArrowUpRight size={12} style={{ opacity: 0.7 }} />
-                    </Link>
-                  ))}
+                      <ChevronDown
+                        size={16}
+                        style={{ transform: servicesOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}
+                      />
+                    </button>
+                  )}
                 </div>
-              )}
-              <div style={{ height: 1, background: 'rgba(255,255,255,0.04)' }} />
-            </div>
-          ))}
 
-          <div style={{ height: 1, background: 'rgba(255,255,255,0.08)', margin: '6px 0' }} />
+                {/* Mobile Services Sub-items */}
+                {link.children && servicesOpen && (
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 6,
+                      paddingLeft: 14,
+                      paddingBottom: 8,
+                      borderLeft: '2px solid rgba(201,162,39,0.3)',
+                      margin: '4px 0 8px 4px',
+                    }}
+                  >
+                    {link.children.map(([childLabel, childHref]) => (
+                      <Link
+                        key={childHref}
+                        to={childHref}
+                        onClick={() => setOpen(false)}
+                        style={{
+                          color: '#A1A1AA',
+                          fontSize: 14,
+                          fontWeight: 500,
+                          textDecoration: 'none',
+                          padding: '6px 0',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                        }}
+                      >
+                        {childLabel}
+                        <ArrowUpRight size={12} style={{ opacity: 0.7 }} />
+                      </Link>
+                    ))}
+                  </div>
+                )}
+                <div style={{ height: 1, background: 'rgba(255,255,255,0.05)' }} />
+              </div>
+            );
+          })}
+
+          <div style={{ height: 1, background: 'rgba(255,255,255,0.08)', margin: '8px 0' }} />
           <Link
             to="/book-consultation"
             className="button-white"
@@ -347,15 +415,14 @@ export function Navbar() {
               fontWeight: 700,
               textDecoration: 'none',
               width: '100%',
-              marginTop: 6,
+              marginTop: 4,
               minHeight: 46,
             }}
           >
             Book a Free Consultation <ArrowUpRight size={15} />
           </Link>
-        </div>
+        </nav>
       )}
     </header>
   );
 }
-

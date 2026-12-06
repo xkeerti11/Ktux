@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AlertCircle, ArrowRight, CheckCircle2, Lock, Sparkles, X } from 'lucide-react';
-import { useForm } from 'react-hook-form';
+import { AlertCircle, ArrowRight, CheckCircle2, ChevronDown, Lock, Sparkles, X } from 'lucide-react';
+import { useForm, type FieldErrors } from 'react-hook-form';
 import toast from 'react-hot-toast';
 import { z } from 'zod';
 import {
@@ -44,19 +44,22 @@ type AgencyInquiryValues = z.infer<typeof agencyInquirySchema>;
 
 interface AgencyInquiryFormProps {
   inquiryIntent: 'partnership' | 'pilot';
+  focusPulse?: number;
   onClearPilotIntent?: () => void;
 }
 
 const inputBaseStyle: React.CSSProperties = {
   width: '100%',
   background: '#14141A',
-  border: '1px solid rgba(255, 255, 255, 0.12)',
+  border: '2px solid rgba(255, 255, 255, 0.12)',
   borderRadius: 12,
-  padding: '12px 14px',
+  padding: '11px 14px',
   color: '#FFFFFF',
-  fontSize: 15,
+  fontSize: 16,
+  lineHeight: 1.4,
   outline: 'none',
-  minHeight: 46,
+  minHeight: 48,
+  transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
 };
 
 const labelStyle: React.CSSProperties = {
@@ -67,9 +70,14 @@ const labelStyle: React.CSSProperties = {
   marginBottom: 8,
 };
 
-export function AgencyInquiryForm({ inquiryIntent, onClearPilotIntent }: AgencyInquiryFormProps) {
+export function AgencyInquiryForm({
+  inquiryIntent,
+  focusPulse = 0,
+  onClearPilotIntent,
+}: AgencyInquiryFormProps) {
   const [submittedAgency, setSubmittedAgency] = useState<{ agencyName: string; email: string } | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [highlightPulse, setHighlightPulse] = useState(false);
   const mountedAtRef = useRef<number>(Date.now());
   const firstInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -77,6 +85,7 @@ export function AgencyInquiryForm({ inquiryIntent, onClearPilotIntent }: AgencyI
     register,
     handleSubmit,
     setError,
+    setFocus,
     reset,
     formState: { errors },
   } = useForm<AgencyInquiryValues>({
@@ -96,6 +105,19 @@ export function AgencyInquiryForm({ inquiryIntent, onClearPilotIntent }: AgencyI
   useEffect(() => {
     mountedAtRef.current = Date.now();
   }, []);
+
+  useEffect(() => {
+    if (focusPulse <= 0) return;
+    setHighlightPulse(true);
+    const pulseTimer = window.setTimeout(() => setHighlightPulse(false), 1200);
+    const focusTimer = window.setTimeout(() => {
+      firstInputRef.current?.focus({ preventScroll: true });
+    }, 450);
+    return () => {
+      window.clearTimeout(pulseTimer);
+      window.clearTimeout(focusTimer);
+    };
+  }, [focusPulse]);
 
   const { ref: registerAgencyRef, ...agencyNameRegister } = register('agencyName');
 
@@ -190,6 +212,13 @@ export function AgencyInquiryForm({ inquiryIntent, onClearPilotIntent }: AgencyI
     mutation.mutate(values);
   };
 
+  const onValidationError = (fieldErrors: FieldErrors<AgencyInquiryValues>) => {
+    const firstKey = Object.keys(fieldErrors)[0] as keyof AgencyInquiryValues | undefined;
+    if (firstKey) {
+      setFocus(firstKey);
+    }
+  };
+
   if (submittedAgency) {
     return (
       <div
@@ -234,7 +263,7 @@ export function AgencyInquiryForm({ inquiryIntent, onClearPilotIntent }: AgencyI
           onClick={() => {
             setSubmittedAgency(null);
             mountedAtRef.current = Date.now();
-            setTimeout(() => firstInputRef.current?.focus(), 50);
+            window.setTimeout(() => firstInputRef.current?.focus(), 60);
           }}
         >
           Submit Another Inquiry
@@ -245,18 +274,22 @@ export function AgencyInquiryForm({ inquiryIntent, onClearPilotIntent }: AgencyI
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(onSubmit, onValidationError)}
       noValidate
       aria-label="Agency Partnership Inquiry Form"
       style={{
         background: '#0C0C10',
-        border: '1px solid rgba(255, 255, 255, 0.1)',
+        border: highlightPulse
+          ? '1px solid rgba(201, 162, 39, 0.65)'
+          : '1px solid rgba(255, 255, 255, 0.1)',
+        boxShadow: highlightPulse ? '0 0 0 3px rgba(201, 162, 39, 0.14)' : 'none',
         borderRadius: 24,
-        padding: 'clamp(24px, 4vw, 40px)',
+        padding: 'clamp(20px, 4vw, 40px)',
         display: 'flex',
         flexDirection: 'column',
         gap: 20,
         position: 'relative',
+        transition: 'border-color 0.3s ease, box-shadow 0.3s ease',
       }}
     >
       {/* Hidden Honeypot Spam Field */}
@@ -354,7 +387,7 @@ export function AgencyInquiryForm({ inquiryIntent, onClearPilotIntent }: AgencyI
       )}
 
       {/* Row 1: Agency Name & Contact Person Name */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: 16 }}>
         <div>
           <label htmlFor="agency-name" style={labelStyle}>
             Agency Name <span style={{ color: '#C9A227' }}>*</span>
@@ -363,6 +396,7 @@ export function AgencyInquiryForm({ inquiryIntent, onClearPilotIntent }: AgencyI
             id="agency-name"
             type="text"
             autoComplete="organization"
+            autoCapitalize="words"
             placeholder="e.g. Northstar Performance Media"
             aria-required="true"
             aria-invalid={Boolean(errors.agencyName)}
@@ -392,6 +426,7 @@ export function AgencyInquiryForm({ inquiryIntent, onClearPilotIntent }: AgencyI
             id="contact-person-name"
             type="text"
             autoComplete="name"
+            autoCapitalize="words"
             placeholder="e.g. Sarah Jenkins"
             aria-required="true"
             aria-invalid={Boolean(errors.contactName)}
@@ -411,7 +446,7 @@ export function AgencyInquiryForm({ inquiryIntent, onClearPilotIntent }: AgencyI
       </div>
 
       {/* Row 2: Business Email & Agency Website */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: 16 }}>
         <div>
           <label htmlFor="business-email" style={labelStyle}>
             Business Email <span style={{ color: '#C9A227' }}>*</span>
@@ -419,7 +454,10 @@ export function AgencyInquiryForm({ inquiryIntent, onClearPilotIntent }: AgencyI
           <input
             id="business-email"
             type="email"
+            inputMode="email"
             autoComplete="email"
+            autoCapitalize="none"
+            spellCheck={false}
             placeholder="sarah@youragency.co.uk"
             aria-required="true"
             aria-invalid={Boolean(errors.businessEmail)}
@@ -444,7 +482,10 @@ export function AgencyInquiryForm({ inquiryIntent, onClearPilotIntent }: AgencyI
           <input
             id="agency-website"
             type="url"
+            inputMode="url"
             autoComplete="url"
+            autoCapitalize="none"
+            spellCheck={false}
             placeholder="https://youragency.com"
             aria-invalid={Boolean(errors.agencyWebsite)}
             aria-describedby={errors.agencyWebsite ? 'agency-website-error' : undefined}
@@ -463,26 +504,41 @@ export function AgencyInquiryForm({ inquiryIntent, onClearPilotIntent }: AgencyI
       </div>
 
       {/* Row 3: Country & Expected Monthly Video Requirements */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: 16 }}>
         <div>
           <label htmlFor="agency-country" style={labelStyle}>
             Country
           </label>
-          <select
-            id="agency-country"
-            aria-invalid={Boolean(errors.country)}
-            style={{
-              ...inputBaseStyle,
-              cursor: 'pointer',
-            }}
-            {...register('country')}
-          >
-            {COUNTRY_OPTIONS.map((option) => (
-              <option key={option} value={option} style={{ background: '#0C0C10', color: '#FFFFFF' }}>
-                {option}
-              </option>
-            ))}
-          </select>
+          <div style={{ position: 'relative' }}>
+            <select
+              id="agency-country"
+              className="agency-form-select"
+              aria-invalid={Boolean(errors.country)}
+              style={{
+                ...inputBaseStyle,
+                cursor: 'pointer',
+              }}
+              {...register('country')}
+            >
+              {COUNTRY_OPTIONS.map((option) => (
+                <option key={option} value={option} style={{ background: '#0C0C10', color: '#FFFFFF' }}>
+                  {option}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              size={16}
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                right: 14,
+                top: '50%',
+                transform: 'translateY(-50%)',
+                color: '#A1A1AA',
+                pointerEvents: 'none',
+              }}
+            />
+          </div>
           {errors.country && (
             <small role="alert" style={{ color: '#EF4444', fontSize: 12, marginTop: 6, display: 'block' }}>
               {errors.country.message}
@@ -494,21 +550,36 @@ export function AgencyInquiryForm({ inquiryIntent, onClearPilotIntent }: AgencyI
           <label htmlFor="monthly-video-requirements" style={labelStyle}>
             Expected Monthly Video Requirements
           </label>
-          <select
-            id="monthly-video-requirements"
-            aria-invalid={Boolean(errors.monthlyRequirements)}
-            style={{
-              ...inputBaseStyle,
-              cursor: 'pointer',
-            }}
-            {...register('monthlyRequirements')}
-          >
-            {MONTHLY_VIDEO_OPTIONS.map((option) => (
-              <option key={option} value={option} style={{ background: '#0C0C10', color: '#FFFFFF' }}>
-                {option}
-              </option>
-            ))}
-          </select>
+          <div style={{ position: 'relative' }}>
+            <select
+              id="monthly-video-requirements"
+              className="agency-form-select"
+              aria-invalid={Boolean(errors.monthlyRequirements)}
+              style={{
+                ...inputBaseStyle,
+                cursor: 'pointer',
+              }}
+              {...register('monthlyRequirements')}
+            >
+              {MONTHLY_VIDEO_OPTIONS.map((option) => (
+                <option key={option} value={option} style={{ background: '#0C0C10', color: '#FFFFFF' }}>
+                  {option}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              size={16}
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                right: 14,
+                top: '50%',
+                transform: 'translateY(-50%)',
+                color: '#A1A1AA',
+                pointerEvents: 'none',
+              }}
+            />
+          </div>
           {errors.monthlyRequirements && (
             <small role="alert" style={{ color: '#EF4444', fontSize: 12, marginTop: 6, display: 'block' }}>
               {errors.monthlyRequirements.message}
@@ -531,7 +602,7 @@ export function AgencyInquiryForm({ inquiryIntent, onClearPilotIntent }: AgencyI
           style={{
             ...inputBaseStyle,
             resize: 'vertical',
-            minHeight: 112,
+            minHeight: 116,
             borderColor: errors.message ? '#EF4444' : 'rgba(255, 255, 255, 0.12)',
           }}
           {...register('message')}
@@ -568,6 +639,7 @@ export function AgencyInquiryForm({ inquiryIntent, onClearPilotIntent }: AgencyI
             gap: 8,
             color: '#8E8E93',
             fontSize: 12,
+            lineHeight: 1.5,
             textAlign: 'center',
           }}
         >
