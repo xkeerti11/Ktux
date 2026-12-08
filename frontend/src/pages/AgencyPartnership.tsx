@@ -73,7 +73,7 @@ export default function AgencyPartnership() {
       '@type': 'Organization',
       name: 'KTUX',
       url: 'https://www.ktux.me',
-      email: 'ktuxkeerti@zohomail.in',
+      email: 'keerti@ktux.me',
     },
     areaServed: ['US', 'GB'],
     audience: {

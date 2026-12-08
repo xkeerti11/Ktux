@@ -199,8 +199,8 @@ export default function Contact() {
                   </div>
                   <div>
                     <span style={{ color: '#8E8E93', fontSize: 11, fontWeight: 700, textTransform: 'uppercase' }}>Email</span>
-                    <a href="mailto:ktuxkeerti@zohomail.in" style={{ color: '#FFFFFF', fontSize: 14, fontWeight: 700, textDecoration: 'none', display: 'block', marginTop: 2 }}>
-                      ktuxkeerti@zohomail.in
+                    <a href="mailto:keerti@ktux.me" style={{ color: '#FFFFFF', fontSize: 14, fontWeight: 700, textDecoration: 'none', display: 'block', marginTop: 2 }}>
+                      keerti@ktux.me
                     </a>
                   </div>
                 </div>

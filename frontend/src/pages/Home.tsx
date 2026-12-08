@@ -221,7 +221,7 @@ export default function Home() {
     description:
       'Premium full-stack web development, custom autonomous AI agents, and workflow automations engineered for modern businesses.',
     telephone: '+917084499128',
-    email: 'ktuxkeerti@zohomail.in',
+    email: 'keerti@ktux.me',
     sameAs: ['https://github.com/xkeerti11/Aurevia'],
   };
 

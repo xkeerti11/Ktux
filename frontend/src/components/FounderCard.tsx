@@ -10,7 +10,7 @@ export const FounderCard: React.FC = () => {
     image: 'https://ktux.com/images/founders/keerti-singh.jpg',
     description:
       "I'm the Founder of Ktux Agency, focused on building modern digital experiences that combine design, technology, and AI.",
-    email: 'keerti0singh@gmail.com',
+    email: 'keerti@ktux.me',
     sameAs: [
       'https://www.instagram.com/x.keerti11?stkn=bnN0bDl1OXl4bm9r',
       'https://github.com/xkeerti11',
@@ -77,7 +77,7 @@ export const FounderCard: React.FC = () => {
             </a>
 
             <a
-              href="mailto:keerti0singh@gmail.com"
+              href="mailto:keerti@ktux.me"
               className="social-link"
               aria-label="Send email"
               title="Email"
@@ -91,8 +91,8 @@ export const FounderCard: React.FC = () => {
 
           <div className="email-section">
             <p className="email-label">Get in Touch</p>
-            <a href="mailto:keerti0singh@gmail.com" className="email-link">
-              keerti0singh@gmail.com
+            <a href="mailto:keerti@ktux.me" className="email-link">
+              keerti@ktux.me
             </a>
           </div>
         </article>
