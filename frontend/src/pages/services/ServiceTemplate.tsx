@@ -24,12 +24,14 @@ export interface ServiceConfig {
   title: string;
   eyebrow: string;
   description: string;
+  canonicalPath?: string;
   icon: string;
   accent: string;
   problems: string[];
   benefits: string[];
   features: string[];
   workflow?: { step: string; title: string; desc: string }[];
+  relatedLinks?: Array<{ label: string; category: string; to: string }>;
   faqs: Array<{ question: string; answer: string }>;
 }
 
@@ -43,15 +45,17 @@ const defaultWorkflow = [
 export function ServiceTemplate({ config }: { config: ServiceConfig }) {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const workflow = config.workflow || defaultWorkflow;
+  const canonicalUrl = config.canonicalPath ? `https://www.ktux.me${config.canonicalPath}` : undefined;
 
   const schemaData = {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: config.title,
+    ...(canonicalUrl ? { url: canonicalUrl } : {}),
     provider: {
       '@type': 'Organization',
       name: 'KTUX',
-      url: 'https://ktux.com',
+      url: 'https://www.ktux.me',
     },
     description: config.description,
   };
@@ -59,8 +63,9 @@ export function ServiceTemplate({ config }: { config: ServiceConfig }) {
   return (
     <>
       <Helmet>
-        <title>{config.title} — KTUX</title>
+        <title>{`${config.title} — KTUX`}</title>
         <meta name="description" content={config.description} />
+        {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
       </Helmet>
 
@@ -153,24 +158,10 @@ export function ServiceTemplate({ config }: { config: ServiceConfig }) {
           >
             {config.problems.map((prob, i) => (
               <SectionReveal key={prob} delay={i * 0.04}>
-                <div
-                  style={{
-                    background: '#0C0C10',
-                    border: '1px solid rgba(255, 255, 255, 0.08)',
-                    borderRadius: 20,
-                    padding: 24,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: 10,
-                  }}
-                >
-                  <div style={{ width: 32, height: 32, borderRadius: 8, background: '#1A1A22', display: 'grid', placeItems: 'center', color: '#EF4444', fontSize: 13, fontWeight: 800 }}>
-                    ✕
-                  </div>
-                  <h3 style={{ fontSize: 17, fontWeight: 800, color: '#FFFFFF' }}>{prob}</h3>
-                  <p style={{ color: '#8E8E93', fontSize: 13, lineHeight: 1.6 }}>
-                    We replace this vulnerability with automated, resilient full-stack systems.
-                  </p>
+                <div className="srv-card">
+                  <div className="srv-icon-x" aria-hidden="true">✕</div>
+                  <h3>{prob}</h3>
+                  <p>We replace this bottleneck with resilient, maintainable full-stack engineering.</p>
                 </div>
               </SectionReveal>
             ))}
@@ -210,21 +201,10 @@ export function ServiceTemplate({ config }: { config: ServiceConfig }) {
             }}
           >
             {workflow.map((step) => (
-              <div
-                key={step.step}
-                style={{
-                  background: '#0C0C10',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
-                  borderRadius: 20,
-                  padding: 24,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 10,
-                }}
-              >
-                <span style={{ fontSize: 24, fontWeight: 900, color: '#FFFFFF' }}>{step.step}</span>
-                <h4 style={{ fontSize: 17, fontWeight: 800, color: '#FFFFFF' }}>{step.title}</h4>
-                <p style={{ color: '#8E8E93', fontSize: 13, lineHeight: 1.6 }}>{step.desc}</p>
+              <div key={step.step} className="srv-card">
+                <span className="srv-step-num">{step.step}</span>
+                <h3>{step.title}</h3>
+                <p>{step.desc}</p>
               </div>
             ))}
           </div>
@@ -254,24 +234,12 @@ export function ServiceTemplate({ config }: { config: ServiceConfig }) {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: 16 }}>
             {config.benefits.map((benefit, i) => (
               <SectionReveal key={benefit} delay={i * 0.04}>
-                <div
-                  style={{
-                    background: '#0C0C10',
-                    border: '1px solid rgba(255, 255, 255, 0.08)',
-                    borderRadius: 20,
-                    padding: 24,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: 10,
-                  }}
-                >
-                  <div style={{ width: 32, height: 32, borderRadius: 8, background: '#121218', display: 'grid', placeItems: 'center', color: '#22C55E' }}>
+                <div className="srv-card">
+                  <div className="srv-icon-ok" aria-hidden="true">
                     <Check size={16} />
                   </div>
-                  <h4 style={{ fontSize: 17, fontWeight: 800, color: '#FFFFFF' }}>{benefit}</h4>
-                  <p style={{ color: '#8E8E93', fontSize: 13, lineHeight: 1.6 }}>
-                    Delivered with production-grade engineering and zero technical debt.
-                  </p>
+                  <h3>{benefit}</h3>
+                  <p>Delivered with production-grade engineering and structured documentation.</p>
                 </div>
               </SectionReveal>
             ))}
@@ -327,28 +295,17 @@ export function ServiceTemplate({ config }: { config: ServiceConfig }) {
                   <div style={{ textAlign: 'center' }}>Enterprise</div>
                 </div>
 
-                {config.features.map((feature, idx) => (
-                  <div
-                    key={feature}
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: '2fr 1fr 1fr 1fr',
-                      padding: '16px 24px',
-                      borderBottom: idx === config.features.length - 1 ? 'none' : '1px solid rgba(255,255,255,0.04)',
-                      color: '#E4E4E7',
-                      fontSize: 13,
-                      alignItems: 'center',
-                    }}
-                  >
-                    <div style={{ fontWeight: 600 }}>{feature}</div>
-                    <div style={{ textAlign: 'center' }}>
-                      {idx < 2 ? <Check size={15} style={{ color: '#22C55E', margin: '0 auto' }} /> : <span style={{ color: '#52525B' }}>—</span>}
+                {config.features.map((feature) => (
+                  <div key={feature} className="srv-matrix-row">
+                    <div className="srv-matrix-feat">{feature}</div>
+                    <div className="srv-matrix-cell">
+                      {config.features.indexOf(feature) < 2 ? <Check size={15} className="srv-check" /> : <span className="srv-dash">—</span>}
                     </div>
-                    <div style={{ textAlign: 'center' }}>
-                      <Check size={15} style={{ color: '#22C55E', margin: '0 auto' }} />
+                    <div className="srv-matrix-cell">
+                      <Check size={15} className="srv-check" />
                     </div>
-                    <div style={{ textAlign: 'center' }}>
-                      <Check size={15} style={{ color: '#22C55E', margin: '0 auto' }} />
+                    <div className="srv-matrix-cell">
+                      <Check size={15} className="srv-check" />
                     </div>
                   </div>
                 ))}
@@ -380,33 +337,8 @@ export function ServiceTemplate({ config }: { config: ServiceConfig }) {
             {config.faqs.map((faq, index) => {
               const isOpen = activeFaq === index;
               return (
-                <div
-                  key={faq.question}
-                  style={{
-                    background: isOpen ? '#14141A' : '#0C0C10',
-                    border: isOpen ? '1px solid rgba(255,255,255,0.22)' : '1px solid rgba(255,255,255,0.08)',
-                    borderRadius: 16,
-                    overflow: 'hidden',
-                    transition: 'all 0.25s ease',
-                  }}
-                >
-                  <button
-                    onClick={() => setActiveFaq(isOpen ? null : index)}
-                    style={{
-                      width: '100%',
-                      padding: '18px 22px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      background: 'transparent',
-                      border: 'none',
-                      color: '#FFFFFF',
-                      fontSize: 15,
-                      fontWeight: 700,
-                      textAlign: 'left',
-                      cursor: 'pointer',
-                    }}
-                  >
+                <div key={faq.question} className={`srv-faq-item${isOpen ? ' open' : ''}`}>
+                  <button onClick={() => setActiveFaq(isOpen ? null : index)} className="srv-faq-btn">
                     <span>{faq.question}</span>
                     <ChevronDown
                       size={16}
@@ -419,11 +351,7 @@ export function ServiceTemplate({ config }: { config: ServiceConfig }) {
                       }}
                     />
                   </button>
-                  {isOpen && (
-                    <div style={{ padding: '0 22px 20px', color: '#A1A1AA', fontSize: 14, lineHeight: 1.7 }}>
-                      {faq.answer}
-                    </div>
-                  )}
+                  {isOpen && <div className="srv-faq-ans">{faq.answer}</div>}
                 </div>
               );
             })}
@@ -464,6 +392,28 @@ export function ServiceTemplate({ config }: { config: ServiceConfig }) {
           </div>
         </div>
       </section>
+
+      {config.relatedLinks && config.relatedLinks.length > 0 && (
+        <section className="seo-related-band">
+          <div className="site-container seo-related-container">
+            <div className="seo-related-head">
+              <span className="eyebrow">Further Reading &amp; Proof</span>
+              <h2>Explore related guides, case studies &amp; capabilities</h2>
+            </div>
+            <div className="seo-related-grid">
+              {config.relatedLinks.map((item) => (
+                <Link key={item.to} to={item.to} className="seo-related-card">
+                  <span>{item.category}</span>
+                  <strong>{item.label}</strong>
+                  <small>
+                    Read resource <ArrowRight size={13} />
+                  </small>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── 8. Bottom CTA ── */}
       <section

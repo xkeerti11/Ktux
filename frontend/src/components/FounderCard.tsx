@@ -7,7 +7,7 @@ export const FounderCard: React.FC = () => {
     '@type': 'Person',
     name: 'Keerti Singh',
     jobTitle: 'Founder & AI Architect',
-    image: 'https://ktux.com/images/founders/keerti-singh.jpg',
+    image: 'https://www.ktux.me/images/founders/keerti-singh.jpg',
     description:
       "I'm the Founder of Ktux Agency, focused on building modern digital experiences that combine design, technology, and AI.",
     email: 'keerti@ktux.me',

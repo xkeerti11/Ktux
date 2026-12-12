@@ -33,11 +33,12 @@ export default function CaseStudies() {
   return (
     <>
       <Helmet>
-        <title>Case Studies & Architectural Breakdowns — KTUX</title>
+        <title>Case Studies &amp; Architectural Breakdowns — KTUX</title>
         <meta
           name="description"
           content="The architectural decisions, security guardrails, and measurable outcomes behind selected KTUX engagements."
         />
+        <link rel="canonical" href="https://www.ktux.me/case-studies" />
       </Helmet>
 
       <section className="page-hero section-gradient-dark" style={{ background: '#050507', paddingTop: 'clamp(110px, 16vw, 170px)', paddingBottom: 'clamp(40px, 6vw, 60px)', borderBottom: '1px solid rgba(255, 255, 255, 0.06)' }}>

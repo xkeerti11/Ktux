@@ -4,4 +4,4 @@ Disallow: /dashboard/
 Disallow: /admin/
 Disallow: /login/
 
-Sitemap: https://ktux.com/sitemap.xml
+Sitemap: https://www.ktux.me/sitemap.xml

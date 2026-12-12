@@ -1,0 +1,49 @@
+# KTUX
+
+> KTUX is a digital engineering studio and white-label AI creative production partner building custom React and TypeScript web platforms, workflow automations, autonomous AI agents, brand design systems, and AI UGC-style video advertising creatives.
+
+Contact email: keerti@ktux.me
+Canonical website: https://www.ktux.me/
+
+## Core Pages
+
+- [Homepage](https://www.ktux.me/): Overview of KTUX web development, AI automation, autonomous AI agents, branding, and white-label agency creative production.
+- [Services Overview](https://www.ktux.me/services): Summary of KTUX core engineering and AI capabilities.
+- [Agency Partnership](https://www.ktux.me/agency-partnership): Dedicated white-label AI UGC-style video ad and creative production partnership for US and UK marketing agencies.
+- [Portfolio](https://www.ktux.me/portfolio): Selected web platforms, real-time systems, and AI UGC creative demos.
+- [Case Studies](https://www.ktux.me/case-studies): Technical architecture breakdowns and system implementations.
+- [Pricing](https://www.ktux.me/pricing): Engagement tiers and scope planning estimator.
+- [About KTUX](https://www.ktux.me/about): Studio background, founders, and engineering approach.
+- [Journal](https://www.ktux.me/blog): Engineering articles on web performance, AI agents, database concurrency, real-time protocols, and design systems.
+- [AI Architecture Assistant](https://www.ktux.me/ai-assistant): Interactive scoping assistant for web systems, AI agents, workflows, and pricing.
+- [Book Strategy Consultation](https://www.ktux.me/book-consultation): Schedule a 30-minute discovery consultation with KTUX.
+- [Contact](https://www.ktux.me/contact): Project inquiry form and direct contact channels.
+
+## Services
+
+- [Website Development](https://www.ktux.me/services/website-development): Custom React, TypeScript, and Node.js web platforms engineered for fast loading and conversion clarity.
+- [AI Automation Workflows](https://www.ktux.me/services/ai-automation): Webhook, CRM, and API workflow pipelines that connect operational tools and automate repetitive tasks.
+- [Autonomous AI Agents](https://www.ktux.me/services/ai-agents): Context-aware conversational assistants for lead qualification, customer triage, and scheduling integration.
+- [AI UGC Video Ads](https://www.ktux.me/services/ai-ugc-ads): AI-generated presenter video ads, product demonstrations, and hook variations for paid social campaigns.
+- [Brand Identity & Design Systems](https://www.ktux.me/services/branding): Visual identity, logo architecture, typography hierarchy, and token-based UI component systems.
+
+## Case Studies
+
+- [AI UGC Video Ads Engine](https://www.ktux.me/case-studies/ai-ugc-video-ads): Creative production workflow for vertical social video concepts.
+- [AI UGC Multi-Hook Engine](https://www.ktux.me/case-studies/ai-ugc-creative-engine): Multi-angle ad hook generation concept.
+- [AI UGC Viral Ads Demo](https://www.ktux.me/case-studies/ai-ugc-viral-demo): Short-form vertical video concept demo.
+- [AI UGC Commercial Demo](https://www.ktux.me/case-studies/ai-ugc-commercial-demo): Product commercial concept demo.
+- [AI UGC High-Conversion Hook](https://www.ktux.me/case-studies/ai-ugc-conversion-hook): Problem-agitation-solution video ad concept.
+- [Aurevia Health](https://www.ktux.me/case-studies/aurevia-health): Healthcare consultation scheduling platform with atomic database slot locking.
+- [FluentAI](https://www.ktux.me/case-studies/fluentai): Conversational AI language tutor system architecture.
+- [ChatSphere](https://www.ktux.me/case-studies/chatsphere): Real-time WebSocket messaging and WebRTC voice system.
+- [Monarch Residences](https://www.ktux.me/case-studies/monarch-residences): Digital showcase platform and inquiry workflow for luxury real estate.
+
+## Journal & Technical Notes
+
+- [Why Sub-Second Page Speeds Outperform Standard Web Builds](https://www.ktux.me/blog/sub-second-web-speed-conversion-engineering)
+- [Autonomous AI Agents Replacing Manual Workflows in 2026](https://www.ktux.me/blog/autonomous-ai-agents-replacing-saas-tasks)
+- [Atomic Database Slot Locks for Booking Concurrency](https://www.ktux.me/blog/atomic-slot-locks-healthcare-booking-concurrency)
+- [Design Systems for High-Growth Startups](https://www.ktux.me/blog/design-systems-high-growth-startups)
+- [WebRTC vs WebSocket: Real-Time Chat and Voice Architecture](https://www.ktux.me/blog/webrtc-vs-websocket-realtime-architecture)
+- [From Traffic to Qualified Pipeline: 4-Step B2B Technical Audit](https://www.ktux.me/blog/traffic-to-qualified-pipeline-b2b-audit)

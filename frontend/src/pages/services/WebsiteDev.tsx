@@ -8,8 +8,14 @@ export default function WebsiteDev() {
         eyebrow: 'High-Converting Digital Flagships',
         description:
           'Sub-second loading, SEO-engineered, luxury web platforms built with React, TypeScript, and modern CMS admin panels to turn visitors into qualified clients.',
+        canonicalPath: '/services/website-development',
         icon: '💻',
         accent: '< 1.2S LOAD SPEED',
+        relatedLinks: [
+          { category: 'Engineering Guide', label: 'Why Sub-Second Page Speeds Outperform Standard Web Builds', to: '/blog/sub-second-web-speed-conversion-engineering' },
+          { category: 'B2B Conversion Audit', label: 'From Traffic to Qualified Pipeline: Technical CRO Steps', to: '/blog/traffic-to-qualified-pipeline-b2b-audit' },
+          { category: 'Flagship Case Study', label: 'Aurevia Health & Monarch Luxury Web Platforms', to: '/case-studies/aurevia-health' },
+        ],
         problems: [
           'Slow website loading taking 5+ seconds, losing 50%+ of mobile traffic',
           'Generic WordPress/Wix templates that fail to convey authority or luxury',

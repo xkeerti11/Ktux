@@ -8,8 +8,14 @@ export default function AiAgents() {
         eyebrow: '24/7 Intelligent Automation',
         description:
           'Context-aware conversational AI agents and autonomous virtual assistants that triage customer inquiries, qualify leads, and execute business actions without delay.',
+        canonicalPath: '/services/ai-agents',
         icon: '🤖',
         accent: '24/7 ALWAYS ACTIVE',
+        relatedLinks: [
+          { category: 'AI Engineering', label: 'Autonomous AI Agents Replacing Manual Workflows in 2026', to: '/blog/autonomous-ai-agents-replacing-saas-tasks' },
+          { category: 'Real-Time Systems', label: 'WebRTC vs WebSocket: Architecting Sub-50ms Voice & Chat', to: '/blog/webrtc-vs-websocket-realtime-architecture' },
+          { category: 'Interactive Sandbox', label: 'Try the KTUX AI Architecture Assistant Live', to: '/ai-assistant' },
+        ],
         problems: [
           'High bounce rates & lost leads arriving outside business hours',
           'Sales team wasting 60%+ time on repetitive lead qualification',

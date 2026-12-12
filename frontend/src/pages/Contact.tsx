@@ -88,11 +88,12 @@ export default function Contact() {
   return (
     <>
       <Helmet>
-        <title>Contact & Project Inquiries — KTUX</title>
+        <title>Contact &amp; Project Inquiries — KTUX</title>
         <meta
           name="description"
-          content="Get in touch with KTUX founders. Discuss your web development, AI agent, or custom workflow automation project."
+          content="Get in touch with KTUX founders. Discuss your web development, AI agent, automation workflow, or white-label agency creative production project."
         />
+        <link rel="canonical" href="https://www.ktux.me/contact" />
       </Helmet>
 
       {/* ── 1. Hero ── */}
@@ -151,11 +152,11 @@ export default function Contact() {
             {/* Left Info Panel */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
               <div>
-                <h3 style={{ fontSize: 24, fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.03em' }}>
+                <h2 style={{ fontSize: 24, fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.03em' }}>
                   Direct Contact Details
-                </h3>
+                </h2>
                 <p style={{ color: '#8E8E93', fontSize: 14, lineHeight: 1.6, marginTop: 8 }}>
-                  We typically respond within 4–6 business hours. For instant replies, WhatsApp is the fastest channel.
+                  We typically respond during business hours with concrete architectural or creative production next steps. For instant replies, WhatsApp is the fastest channel.
                 </p>
               </div>
 
@@ -231,6 +232,25 @@ export default function Contact() {
                   Book 30-Min Strategy Call <ArrowRight size={13} />
                 </Link>
               </div>
+
+              {/* Project Scope & Service Links */}
+              <div style={{ background: '#0C0C10', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 20, padding: 24 }}>
+                <h3 style={{ color: '#FFFFFF', fontSize: 15, fontWeight: 800, marginBottom: 8 }}>
+                  What We Help Teams Build &amp; Produce
+                </h3>
+                <p style={{ color: '#8E8E93', fontSize: 13, lineHeight: 1.65, marginBottom: 14 }}>
+                  Whether you are launching a high-speed digital platform, automating internal operations, deploying custom AI agents, or scaling white-label AI UGC video ads for your marketing agency, share your current URL and primary objective in your inquiry.
+                </p>
+                <nav className="contact-service-links" aria-label="Explore KTUX services">
+                  <Link to="/services/website-development">Website Development</Link>
+                  <Link to="/services/ai-automation">AI Automation</Link>
+                  <Link to="/services/ai-agents">Autonomous AI Agents</Link>
+                  <Link to="/services/ai-ugc-ads">AI UGC Video Ads</Link>
+                  <Link to="/services/branding">Brand Identity &amp; Design Systems</Link>
+                  <Link to="/agency-partnership">Agency Partnership</Link>
+                  <Link to="/pricing">View Pricing Tiers</Link>
+                </nav>
+              </div>
             </div>
 
             {/* Right Form Card */}
@@ -247,9 +267,9 @@ export default function Contact() {
                   <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'rgba(34, 197, 94, 0.15)', color: '#22C55E', display: 'grid', placeItems: 'center', margin: '0 auto 20px', border: '1px solid rgba(34, 197, 94, 0.3)' }}>
                     <Check size={28} />
                   </div>
-                  <h3 style={{ fontSize: 26, fontWeight: 900, color: '#FFFFFF' }}>Inquiry Received</h3>
+                  <h2 style={{ fontSize: 26, fontWeight: 900, color: '#FFFFFF' }}>Inquiry Received</h2>
                   <p style={{ color: '#8E8E93', fontSize: 15, maxWidth: 440, margin: '10px auto 24px', lineHeight: 1.6 }}>
-                    Thank you! Our engineering team will review your requirements and reach out within 24 hours.
+                    Thank you! Our engineering team will review your requirements and reach out shortly.
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
@@ -260,9 +280,9 @@ export default function Contact() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit(onSubmit)} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-                  <h3 style={{ fontSize: 22, fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.02em', margin: 0 }}>
+                  <h2 style={{ fontSize: 22, fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.02em', margin: 0 }}>
                     Project Discovery Form
-                  </h3>
+                  </h2>
 
                   {/* Service Selection Pills */}
                   <div>

@@ -31,25 +31,26 @@ export default function AiAssistant() {
   return (
     <>
       <Helmet>
-        <title>AI Concierge & Architecture Consultant — KTUX</title>
+        <title>AI Concierge &amp; Architecture Consultant — KTUX</title>
         <meta
           name="description"
-          content="Consult with the KTUX AI Architect about web speed, autonomous AI agents, workflow automation, and custom sprint pricing."
+          content="Consult with the KTUX AI Architect about web performance, autonomous AI agents, workflow automation, brand design systems, and agency partnership scoping."
         />
+        <link rel="canonical" href="https://www.ktux.me/ai-assistant" />
       </Helmet>
 
       <div className="assistant-page">
-        <header className="assistant-header">
+        <div className="assistant-header">
           <div className="site-container assistant-header-inner">
             <div className="assistant-title">
-              <span className="chat-avatar">
+              <span className="chat-avatar" aria-hidden="true">
                 <Bot size={21} />
               </span>
               <span>
                 <span className="eyebrow">KTUX Intelligence</span>
-                <strong>Founder AI Concierge</strong>
+                <h1 className="assistant-h1">KTUX AI Concierge &amp; Architecture Assistant</h1>
                 <small>
-                  <i /> Online · High-Conversion Sales Architect
+                  <i /> Online · Interactive Technical &amp; Creative Scoping
                 </small>
               </span>
             </div>
@@ -57,10 +58,44 @@ export default function AiAssistant() {
               <RotateCcw size={15} /> New conversation
             </button>
           </div>
-        </header>
+        </div>
 
-        <main className="assistant-main">
+        <section className="assistant-main" aria-label="AI Architecture Assistant workspace">
           <div className="assistant-stream">
+            <div className="assistant-brief">
+              <div className="assistant-brief-copy">
+                <h2>What the KTUX AI Architecture Assistant Helps You Plan</h2>
+                <p>
+                  Use this interactive assistant to scope requirements, compare delivery approaches, and identify the right service track before scheduling a technical discovery call. For direct founder input, you can{' '}
+                  <Link to="/book-consultation">book a 30-minute strategy consultation</Link> or{' '}
+                  <Link to="/contact">submit a project inquiry</Link>.
+                </p>
+              </div>
+              <div className="assistant-brief-grid">
+                <div className="assistant-topic">
+                  <h3>Web Engineering &amp; Brand Systems</h3>
+                  <p>Ask about React and Node.js architecture, page speed optimization, conversion-focused UX, and token-driven design systems built for maintainability.</p>
+                </div>
+                <div className="assistant-topic">
+                  <h3>AI Automation &amp; Autonomous Agents</h3>
+                  <p>Explore workflow orchestration, lead qualification pipelines, customer support concierges, and custom API integrations with human-in-the-loop controls.</p>
+                </div>
+                <div className="assistant-topic">
+                  <h3>AI UGC Ads &amp; Agency Partnerships</h3>
+                  <p>Review white-label AI video creative production, hook variations, paid creative pilots for marketing agencies, and confidential collaboration models.</p>
+                </div>
+              </div>
+              <nav className="assistant-brief-links" aria-label="Core KTUX solutions">
+                <Link to="/services/website-development">Explore Website Development Services</Link>
+                <Link to="/services/ai-automation">See AI Automation Solutions</Link>
+                <Link to="/services/ai-agents">Explore Autonomous AI Agents</Link>
+                <Link to="/services/ai-ugc-ads">Explore AI UGC Video Advertising</Link>
+                <Link to="/services/branding">Explore Brand Identity &amp; Design Systems</Link>
+                <Link to="/agency-partnership">For Agencies — White-Label Production</Link>
+                <Link to="/case-studies">Read Architectural Case Studies</Link>
+                <Link to="/pricing">Review Engagement Models &amp; Pricing</Link>
+              </nav>
+            </div>
             {messages.map((message, index) => (
               <div className={`assistant-message ${message.role}`} key={index}>
                 <span className="assistant-avatar">
@@ -95,9 +130,9 @@ export default function AiAssistant() {
             )}
             <div ref={bottom} />
           </div>
-        </main>
+        </section>
 
-        <footer className="assistant-composer">
+        <div className="assistant-composer">
           <div className="site-container">
             <div className="assistant-actions">
               {actions.map((action) => (
@@ -133,11 +168,11 @@ export default function AiAssistant() {
                 <MessageCircle size={12} /> Your conversation is private to this session.
               </span>
               <Link to="/book-consultation">
-                Prefer a human conversation? <LinkIcon size={12} />
+                Book a 30-minute consultation <LinkIcon size={12} />
               </Link>
             </div>
           </div>
-        </footer>
+        </div>
       </div>
     </>
   );

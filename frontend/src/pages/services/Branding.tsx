@@ -8,8 +8,14 @@ export default function Branding() {
         eyebrow: 'Luxury Digital Positioning',
         description:
           'Distinctive visual identities, logo architecture, typography guidelines, and design systems crafted to command premium pricing and establish industry authority.',
+        canonicalPath: '/services/branding',
         icon: '💎',
         accent: 'BESPOKE LUXURY IDENTITY',
+        relatedLinks: [
+          { category: 'Design Systems Note', label: 'Design Systems for High-Growth Startups & Token Primitives', to: '/blog/design-systems-high-growth-startups' },
+          { category: 'Case Study', label: 'Monarch Residences Luxury Identity & Web Flagship', to: '/case-studies/monarch-residences' },
+          { category: 'Web Implementation', label: 'Explore Bespoke Website Development Services', to: '/services/website-development' },
+        ],
         problems: [
           'Generic visual presence that looks like a commodity freelancer or template',
           'Inconsistent logos, fonts, and colors across social media, pitch decks, and website',

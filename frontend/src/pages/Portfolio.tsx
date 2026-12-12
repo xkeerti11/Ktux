@@ -80,11 +80,12 @@ export default function Portfolio() {
   return (
     <>
       <Helmet>
-        <title>Portfolio & Production Systems — KTUX</title>
+        <title>Portfolio &amp; Production Systems — KTUX</title>
         <meta
           name="description"
           content="Explore our flagship full-stack production platforms, AI voice tutors, real-time WebRTC ecosystems, and luxury digital platforms."
         />
+        <link rel="canonical" href="https://www.ktux.me/portfolio" />
       </Helmet>
 
       {/* ── 1. Hero ── */}
@@ -168,25 +169,8 @@ export default function Portfolio() {
             items={CASE_STUDIES_DATA}
             stageHeight={480}
             renderItem={(study, isActive) => (
-              <div
-                style={{
-                  width: '100%',
-                  background: '#09090D',
-                  border: isActive
-                    ? '1.5px solid rgba(201, 162, 39, 0.75)'
-                    : '1px solid rgba(255, 255, 255, 0.1)',
-                  borderRadius: 22,
-                  boxShadow: isActive
-                    ? '0 30px 80px rgba(0, 0, 0, 0.95), 0 0 35px rgba(201, 162, 39, 0.22)'
-                    : '0 20px 45px rgba(0, 0, 0, 0.6)',
-                  overflow: 'hidden',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  transition: 'all 0.3s ease',
-                }}
-              >
-                {/* Full Live Website Preview with Responsive Aspect/Height */}
-                <div style={{ width: '100%', height: 'clamp(230px, 45vw, 420px)', position: 'relative' }}>
+              <div className={`cc-card${isActive ? ' active' : ''}`}>
+                <div className="cc-stage">
                   <ProjectLivePreview
                     liveUrl={study.liveUrl}
                     title={study.title}
@@ -197,64 +181,14 @@ export default function Portfolio() {
                   />
                 </div>
 
-                {/* Sleek Minimal Bottom Bar */}
-                <div
-                  style={{
-                    padding: 'clamp(10px, 2vw, 14px) clamp(12px, 2.5vw, 20px)',
-                    background: 'rgba(15, 15, 20, 0.98)',
-                    borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: 10,
-                    flexWrap: 'wrap',
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
-                    <span
-                      style={{
-                        fontSize: 'clamp(13px, 2vw, 15px)',
-                        fontWeight: 700,
-                        color: '#FFFFFF',
-                        whiteSpace: 'nowrap',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                      }}
-                    >
-                      {study.title}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: 10.5,
-                        color: 'var(--color-gold, #C9A227)',
-                        background: 'rgba(201, 162, 39, 0.1)',
-                        border: '1px solid rgba(201, 162, 39, 0.25)',
-                        borderRadius: 100,
-                        padding: '2px 7px',
-                        fontWeight: 600,
-                        flexShrink: 0,
-                      }}
-                    >
-                      {study.industryTag}
-                    </span>
+                <div className="cc-bar">
+                  <div className="cc-meta">
+                    <span className="cc-title">{study.title}</span>
+                    <span className="cc-pill">{study.industryTag}</span>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
-                    <Link
-                      to={`/case-studies/${study.slug}`}
-                      style={{
-                        color: '#A1A1AA',
-                        fontSize: 12,
-                        fontWeight: 600,
-                        textDecoration: 'none',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 4,
-                        transition: 'color 0.2s',
-                      }}
-                      onMouseEnter={(e) => (e.currentTarget.style.color = '#FFFFFF')}
-                      onMouseLeave={(e) => (e.currentTarget.style.color = '#A1A1AA')}
-                    >
+                  <div className="cc-actions">
+                    <Link to={`/case-studies/${study.slug}`} className="cc-case-link">
                       Details <ArrowUpRight size={13} />
                     </Link>
 
@@ -263,17 +197,7 @@ export default function Portfolio() {
                         href={study.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="button-white"
-                        style={{
-                          padding: '5px 12px',
-                          borderRadius: 100,
-                          fontSize: 11.5,
-                          fontWeight: 700,
-                          textDecoration: 'none',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 4,
-                        }}
+                        className="button-white cc-live-btn"
                       >
                         {study.liveUrl.includes('youtube') || study.liveUrl.includes('youtu.be') ? (
                           <>Watch Video <ExternalLink size={11} /></>
@@ -381,37 +305,12 @@ export default function Portfolio() {
               </button>
             </div>
           ) : (
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))',
-                gap: 24,
-              }}
-            >
+            <div className="pf-grid">
               {projects.map((project, i) => (
                 <SectionReveal key={project._id} delay={i * 0.04}>
-                  <div
-                    style={{
-                      background: '#0C0C10',
-                      border: '1px solid rgba(255, 255, 255, 0.08)',
-                      borderRadius: 24,
-                      overflow: 'hidden',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      height: '100%',
-                      transition: 'all 0.3s ease',
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.25)';
-                      e.currentTarget.style.transform = 'translateY(-4px)';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.08)';
-                      e.currentTarget.style.transform = 'none';
-                    }}
-                  >
+                  <div className="pf-card">
                     {/* Live Preview Container */}
-                    <div style={{ height: 240, position: 'relative', overflow: 'hidden', background: '#07070A' }}>
+                    <div className="pf-preview">
                       <ProjectLivePreview
                         liveUrl={project.liveUrl}
                         title={project.title}
@@ -422,31 +321,17 @@ export default function Portfolio() {
                     </div>
 
                     {/* Card Body */}
-                    <div style={{ padding: 24, display: 'flex', flexDirection: 'column', flex: 1, gap: 12 }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                        <span style={{ color: '#8E8E93', fontSize: 11, fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-                          {project.industryTag}
-                        </span>
+                    <div className="pf-body">
+                      <div className="pf-head">
+                        <span className="pf-tag">{project.industryTag}</span>
 
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                        <div className="pf-links">
                           {project.liveUrl && (
                             <a
                               href={project.liveUrl}
                               target="_blank"
                               rel="noreferrer noopener"
-                              style={{
-                                color: '#22C55E',
-                                background: 'rgba(34, 197, 94, 0.12)',
-                                border: '1px solid rgba(34, 197, 94, 0.25)',
-                                padding: '3px 9px',
-                                borderRadius: 999,
-                                fontSize: 11,
-                                fontWeight: 700,
-                                textDecoration: 'none',
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: 4,
-                              }}
+                              className="pf-live-pill"
                             >
                               Live <ExternalLink size={11} />
                             </a>
@@ -456,18 +341,8 @@ export default function Portfolio() {
                               href={project.githubUrl}
                               target="_blank"
                               rel="noreferrer noopener"
-                              style={{
-                                color: '#A1A1AA',
-                                background: 'rgba(255, 255, 255, 0.06)',
-                                border: '1px solid rgba(255, 255, 255, 0.1)',
-                                padding: '3px 8px',
-                                borderRadius: 999,
-                                fontSize: 11,
-                                textDecoration: 'none',
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: 4,
-                              }}
+                              className="pf-gh-pill"
+                              aria-label={`${project.title} GitHub repository`}
                             >
                               <GithubIcon size={12} />
                             </a>
@@ -475,22 +350,18 @@ export default function Portfolio() {
                         </div>
                       </div>
 
-                      <Link to={`/case-studies/${project.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-                        <h2 style={{ fontSize: 20, fontWeight: 800, color: '#FFFFFF', margin: 0 }}>
-                          {project.title}
-                        </h2>
+                      <Link to={`/case-studies/${project.slug}`} className="pf-title-link">
+                        <h2>{project.title}</h2>
                       </Link>
 
-                      <p style={{ color: '#8E8E93', fontSize: 13, lineHeight: 1.6, margin: '2px 0' }}>
-                        {project.overview}
-                      </p>
+                      <p className="pf-overview">{project.overview}</p>
 
                       {/* Result metrics */}
                       {project.results?.length > 0 && (
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, padding: '8px 12px', background: '#14141A', borderRadius: 12, border: '1px solid rgba(255,255,255,0.06)' }}>
+                        <div className="pf-metrics">
                           {project.results.slice(0, 2).map((res) => (
-                            <div key={res.label} style={{ fontSize: 11, color: '#22C55E', fontWeight: 700 }}>
-                              <span>{res.value}</span> <span style={{ color: '#8E8E93', fontWeight: 500 }}>· {res.label}</span>
+                            <div key={res.label} className="pf-metric-item">
+                              <span>{res.value}</span> <span className="pf-metric-label">· {res.label}</span>
                             </div>
                           ))}
                         </div>
@@ -498,40 +369,16 @@ export default function Portfolio() {
 
                       {/* Tech stack */}
                       {project.techStack?.length > 0 && (
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 'auto', paddingTop: 8 }}>
+                        <div className="pf-techs">
                           {project.techStack.slice(0, 4).map((t) => (
-                            <span
-                              key={t}
-                              style={{
-                                background: '#181820',
-                                color: '#E4E4E7',
-                                fontSize: 10,
-                                padding: '3px 8px',
-                                borderRadius: 999,
-                                border: '1px solid rgba(255,255,255,0.06)',
-                              }}
-                            >
+                            <span key={t} className="pf-tech-pill">
                               {t}
                             </span>
                           ))}
                         </div>
                       )}
 
-                      <Link
-                        to={`/case-studies/${project.slug}`}
-                        style={{
-                          marginTop: 10,
-                          color: '#FFFFFF',
-                          fontWeight: 700,
-                          fontSize: 12,
-                          textDecoration: 'none',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 6,
-                          paddingTop: 10,
-                          borderTop: '1px solid rgba(255,255,255,0.06)',
-                        }}
-                      >
+                      <Link to={`/case-studies/${project.slug}`} className="pf-more-link">
                         Explore Case Study <ArrowUpRight size={13} />
                       </Link>
                     </div>

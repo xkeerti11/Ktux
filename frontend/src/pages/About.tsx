@@ -44,11 +44,12 @@ export default function About() {
   return (
     <>
       <Helmet>
-        <title>About KTUX — Founders & AI Philosophy</title>
+        <title>About KTUX — Founders &amp; AI Philosophy</title>
         <meta
           name="description"
           content="Meet the founders behind KTUX. We engineer full-stack platforms, autonomous AI agents, and custom workflow automations."
         />
+        <link rel="canonical" href="https://www.ktux.me/about" />
       </Helmet>
 
       {/* ── 1. Hero ── */}

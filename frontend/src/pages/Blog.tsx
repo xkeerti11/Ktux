@@ -49,8 +49,9 @@ export default function Blog() {
   return (
     <>
       <Helmet>
-        <title>Journal & System Notes — KTUX</title>
+        <title>Journal &amp; System Notes — KTUX</title>
         <meta name="description" content="Engineering architectural notes, production AI agents, high-concurrency systems, and digital platform breakdowns from KTUX." />
+        <link rel="canonical" href="https://www.ktux.me/blog" />
       </Helmet>
 
       {/* ── Section 1.1: Blog Hero (Dark #050507) ── */}

@@ -6,28 +6,30 @@ const columns = [
   {
     title: 'Resources',
     links: [
-      ['Services', '/services'],
-      ['Portfolio', '/portfolio'],
-      ['Case Studies', '/case-studies'],
-      ['Pricing', '/pricing'],
+      ['Services Overview', '/services'],
+      ['Portfolio Showcase', '/portfolio'],
+      ['Technical Case Studies', '/case-studies'],
+      ['Studio Pricing', '/pricing'],
+      ['For Agencies — Partnerships', '/agency-partnership'],
     ],
   },
   {
     title: 'Company',
     links: [
-      ['About Us', '/about'],
-      ['Blog & Insights', '/blog'],
-      ['AI Assistant', '/ai-assistant'],
-      ['Contact', '/contact'],
+      ['About KTUX Studio', '/about'],
+      ['Journal & System Notes', '/blog'],
+      ['KTUX AI Assistant', '/ai-assistant'],
+      ['Contact Studio', '/contact'],
     ],
   },
   {
     title: 'Services',
     links: [
       ['Website Development', '/services/website-development'],
-      ['AI Automation', '/services/ai-automation'],
-      ['AI UGC Ads', '/services/ai-ugc-ads'],
-      ['AI Agents', '/services/ai-agents'],
+      ['AI Automation Workflows', '/services/ai-automation'],
+      ['AI UGC Video Ads', '/services/ai-ugc-ads'],
+      ['Brand Identity & Design', '/services/branding'],
+      ['Autonomous AI Agents', '/services/ai-agents'],
     ],
   },
 ];

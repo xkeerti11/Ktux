@@ -8,8 +8,14 @@ export default function AiAutomation() {
         eyebrow: 'Operations & Process Engineering',
         description:
           'End-to-end automation pipelines that connect your lead capture, CRM, payment systems, and internal tools to eliminate repetitive manual work by 80%.',
+        canonicalPath: '/services/ai-automation',
         icon: '⚡',
         accent: '80% MANUAL OPS SAVINGS',
+        relatedLinks: [
+          { category: 'Architecture Guide', label: 'Atomic Database Slot Locks & Reliable Booking Pipelines', to: '/blog/atomic-slot-locks-healthcare-booking-concurrency' },
+          { category: 'Autonomous Systems', label: 'Explore Autonomous AI Agents & Triage Workflows', to: '/services/ai-agents' },
+          { category: 'Flagship Case Study', label: 'FluentAI Workflow & Onboarding Automation Engine', to: '/case-studies/fluentai' },
+        ],
         problems: [
           'Manual copy-pasting data between spreadsheets, email, and CRM',
           'Missed lead follow-ups due to slow human response loops',

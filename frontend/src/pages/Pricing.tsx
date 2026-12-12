@@ -140,6 +140,7 @@ export default function Pricing() {
       <Helmet>
         <title>Pricing — KTUX</title>
         <meta name="description" content="Transparent pricing for digital platforms and AI systems from KTUX. Starter, Professional and Enterprise plans." />
+        <link rel="canonical" href="https://www.ktux.me/pricing" />
       </Helmet>
 
       {/* ── Hero ── */}
@@ -285,16 +286,16 @@ export default function Pricing() {
                 <div className="compare-header-cell" style={{ color: '#FFFFFF' }}>Enterprise</div>
               </div>
               {compareFeatures.map((row, idx) => (
-                <div key={row.label} className="compare-data-row" style={{ background: idx % 2 === 0 ? '#0C0C10' : '#08080B', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                  <div className="compare-cell" style={{ color: '#FFFFFF', fontWeight: 700, fontSize: 14 }}>{row.label}</div>
-                  <div className="compare-cell" style={{ color: '#8E8E93' }}>
-                    {row.starter === true ? <Check size={15} style={{ color: '#22C55E' }} /> : row.starter === false ? <Minus size={15} style={{ color: '#3F3F46' }} /> : row.starter}
+                <div key={row.label} className={`compare-data-row cmp-row${idx % 2 === 0 ? ' even' : ''}`}>
+                  <div className="compare-cell cmp-label">{row.label}</div>
+                  <div className="compare-cell cmp-val">
+                    {row.starter === true ? <Check size={15} className="cmp-yes" /> : row.starter === false ? <Minus size={15} className="cmp-no" /> : row.starter}
                   </div>
-                  <div className="compare-cell" style={{ color: '#8E8E93' }}>
-                    {row.pro === true ? <Check size={15} style={{ color: '#22C55E' }} /> : row.pro === false ? <Minus size={15} style={{ color: '#3F3F46' }} /> : row.pro}
+                  <div className="compare-cell cmp-val">
+                    {row.pro === true ? <Check size={15} className="cmp-yes" /> : row.pro === false ? <Minus size={15} className="cmp-no" /> : row.pro}
                   </div>
-                  <div className="compare-cell" style={{ color: '#8E8E93' }}>
-                    {row.ent === true ? <Check size={15} style={{ color: '#22C55E' }} /> : row.ent === false ? <Minus size={15} style={{ color: '#3F3F46' }} /> : row.ent}
+                  <div className="compare-cell cmp-val">
+                    {row.ent === true ? <Check size={15} className="cmp-yes" /> : row.ent === false ? <Minus size={15} className="cmp-no" /> : row.ent}
                   </div>
                 </div>
               ))}
@@ -317,12 +318,12 @@ export default function Pricing() {
           <div className="addons-grid">
             {addons.map((a, i) => (
               <SectionReveal key={a.title} delay={i * 0.05}>
-                <div className="addon-feature-card" style={{ background: '#0C0C10', border: '1px solid rgba(255,255,255,0.08)', padding: 24, borderRadius: 20 }}>
-                  <div className="addon-feature-icon" style={{ color: '#FFFFFF', marginBottom: 14 }}><a.icon size={28} /></div>
+                <div className="addon-feature-card addon-box">
+                  <div className="addon-feature-icon addon-box-icon" aria-hidden="true"><a.icon size={28} /></div>
                   <div>
-                    <h4 style={{ color: '#FFFFFF', fontSize: 16, fontWeight: 700 }}>{a.title}</h4>
-                    <p className="addon-feature-price" style={{ color: '#22C55E', fontWeight: 800, fontSize: 15, margin: '6px 0 10px' }}>{a.price}</p>
-                    <p style={{ color: '#8E8E93', fontSize: 13, lineHeight: 1.6 }}>{a.desc}</p>
+                    <h3>{a.title}</h3>
+                    <p className="addon-feature-price addon-box-price">{a.price}</p>
+                    <p className="addon-box-desc">{a.desc}</p>
                   </div>
                 </div>
               </SectionReveal>

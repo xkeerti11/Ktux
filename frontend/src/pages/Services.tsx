@@ -226,6 +226,7 @@ export default function Services() {
       <Helmet>
         <title>Services — KTUX</title>
         <meta name="description" content="Website development, AI automation, branding and creative systems for modern businesses. Premium digital solutions from KTUX." />
+        <link rel="canonical" href="https://www.ktux.me/services" />
       </Helmet>
 
       {/* ── Hero ── */}

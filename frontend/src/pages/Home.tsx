@@ -216,8 +216,8 @@ export default function Home() {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
     name: 'KTUX',
-    url: 'https://ktux.com',
-    logo: 'https://ktux.com/favicon.svg',
+    url: 'https://www.ktux.me',
+    logo: 'https://www.ktux.me/favicon.svg',
     description:
       'Premium full-stack web development, custom autonomous AI agents, and workflow automations engineered for modern businesses.',
     telephone: '+917084499128',
@@ -233,6 +233,7 @@ export default function Home() {
           name="description"
           content="Premium full-stack web development, custom AI automation, branding, and AI systems engineered for modern ambitious businesses."
         />
+        <link rel="canonical" href="https://www.ktux.me/" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
@@ -878,25 +879,8 @@ export default function Home() {
             items={projects}
             stageHeight={500}
             renderItem={(project, isActive) => (
-              <div
-                style={{
-                  width: '100%',
-                  background: '#09090D',
-                  border: isActive
-                    ? '1.5px solid rgba(201, 162, 39, 0.75)'
-                    : '1px solid rgba(255, 255, 255, 0.1)',
-                  borderRadius: 22,
-                  boxShadow: isActive
-                    ? '0 30px 80px rgba(0, 0, 0, 0.95), 0 0 35px rgba(201, 162, 39, 0.22)'
-                    : '0 20px 45px rgba(0, 0, 0, 0.6)',
-                  overflow: 'hidden',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  transition: 'all 0.3s ease',
-                }}
-              >
-                {/* Full Live Website Preview with Responsive Aspect/Height */}
-                <div style={{ width: '100%', height: 'clamp(230px, 45vw, 420px)', position: 'relative' }}>
+              <div className={`cc-card${isActive ? ' active' : ''}`}>
+                <div className="cc-stage">
                   <ProjectLivePreview
                     liveUrl={project.liveUrl}
                     title={project.title}
@@ -907,64 +891,14 @@ export default function Home() {
                   />
                 </div>
 
-                {/* Sleek Minimal Bottom Bar */}
-                <div
-                  style={{
-                    padding: 'clamp(10px, 2vw, 14px) clamp(12px, 2.5vw, 20px)',
-                    background: 'rgba(15, 15, 20, 0.98)',
-                    borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: 10,
-                    flexWrap: 'wrap',
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
-                    <span
-                      style={{
-                        fontSize: 'clamp(13px, 2vw, 15px)',
-                        fontWeight: 700,
-                        color: '#FFFFFF',
-                        whiteSpace: 'nowrap',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                      }}
-                    >
-                      {project.title}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: 10.5,
-                        color: 'var(--color-gold, #C9A227)',
-                        background: 'rgba(201, 162, 39, 0.1)',
-                        border: '1px solid rgba(201, 162, 39, 0.25)',
-                        borderRadius: 100,
-                        padding: '2px 7px',
-                        fontWeight: 600,
-                        flexShrink: 0,
-                      }}
-                    >
-                      {project.industry}
-                    </span>
+                <div className="cc-bar">
+                  <div className="cc-meta">
+                    <span className="cc-title">{project.title}</span>
+                    <span className="cc-pill">{project.industry}</span>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
-                    <Link
-                      to={`/case-studies/${project.slug}`}
-                      style={{
-                        color: '#A1A1AA',
-                        fontSize: 12,
-                        fontWeight: 600,
-                        textDecoration: 'none',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 4,
-                        transition: 'color 0.2s',
-                      }}
-                      onMouseEnter={(e) => (e.currentTarget.style.color = '#FFFFFF')}
-                      onMouseLeave={(e) => (e.currentTarget.style.color = '#A1A1AA')}
-                    >
+                  <div className="cc-actions">
+                    <Link to={`/case-studies/${project.slug}`} className="cc-case-link">
                       Case Study <ArrowUpRight size={13} />
                     </Link>
 
@@ -973,17 +907,7 @@ export default function Home() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="button-white"
-                        style={{
-                          padding: '5px 12px',
-                          borderRadius: 100,
-                          fontSize: 11.5,
-                          fontWeight: 700,
-                          textDecoration: 'none',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 4,
-                        }}
+                        className="button-white cc-live-btn"
                       >
                         {project.liveUrl.includes('youtube') || project.liveUrl.includes('youtu.be') ? (
                           <>Watch Video <ExternalLink size={11} /></>
@@ -1355,6 +1279,48 @@ export default function Home() {
                 );
               })}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Journal & Architectural Notes Links ── */}
+      <section className="seo-related-band" style={{ background: '#050507', borderTop: '1px solid rgba(255, 255, 255, 0.06)' }}>
+        <div className="site-container seo-related-container">
+          <div className="seo-related-head">
+            <span className="eyebrow">From the Studio Journal</span>
+            <h2>Architectural notes on AI systems, web speed &amp; design craft</h2>
+          </div>
+          <div className="seo-related-grid">
+            <Link to="/blog/sub-second-web-speed-conversion-engineering" className="seo-related-card">
+              <span>Web Performance</span>
+              <strong>Why Sub-Second Page Speeds Outperform Standard Builds</strong>
+              <small>Read technical note <ArrowRight size={13} /></small>
+            </Link>
+            <Link to="/blog/autonomous-ai-agents-replacing-saas-tasks" className="seo-related-card">
+              <span>AI Engineering</span>
+              <strong>Autonomous AI Agents Replacing Manual Workflows</strong>
+              <small>Read technical note <ArrowRight size={13} /></small>
+            </Link>
+            <Link to="/blog/atomic-slot-locks-healthcare-booking-concurrency" className="seo-related-card">
+              <span>Database Concurrency</span>
+              <strong>Atomic Slot Locks for High-Concurrency Booking Systems</strong>
+              <small>Read technical note <ArrowRight size={13} /></small>
+            </Link>
+            <Link to="/blog/design-systems-high-growth-startups" className="seo-related-card">
+              <span>Design Systems</span>
+              <strong>Token-First Design Systems for High-Growth Teams</strong>
+              <small>Read technical note <ArrowRight size={13} /></small>
+            </Link>
+            <Link to="/blog/webrtc-vs-websocket-realtime-architecture" className="seo-related-card">
+              <span>Real-Time Stack</span>
+              <strong>WebRTC vs WebSocket: Sub-50ms Chat &amp; Voice Systems</strong>
+              <small>Read technical note <ArrowRight size={13} /></small>
+            </Link>
+            <Link to="/blog/traffic-to-qualified-pipeline-b2b-audit" className="seo-related-card">
+              <span>Conversion Architecture</span>
+              <strong>From Traffic to Qualified Pipeline: A 4-Step B2B Audit</strong>
+              <small>Read technical note <ArrowRight size={13} /></small>
+            </Link>
           </div>
         </div>
       </section>

@@ -48,11 +48,25 @@ export default function BlogPost() {
     </div>
   );
 
+  const relatedPosts = useMemo(() => {
+    if (!post) return [];
+    const currentIdx = BLOG_POSTS_DATA.findIndex((p) => p.slug === post.slug);
+    const others = BLOG_POSTS_DATA.filter((p) => p.slug !== post.slug);
+    if (currentIdx === -1) return others.slice(0, 3);
+    const picked: typeof others = [];
+    for (let offset = 1; offset <= 3 && offset <= others.length; offset++) {
+      const target = BLOG_POSTS_DATA[(currentIdx + offset) % BLOG_POSTS_DATA.length];
+      if (target && target.slug !== post.slug) picked.push(target);
+    }
+    return picked;
+  }, [post]);
+
   return (
     <>
       <Helmet>
-        <title>{post.title} — KTUX Journal</title>
+        <title>{`${post.title} — KTUX Journal`}</title>
         <meta name="description" content={post.seo?.metaDescription || post.excerpt} />
+        <link rel="canonical" href={`https://www.ktux.me/blog/${post.slug}`} />
         {post.seo?.ogImage && <meta property="og:image" content={post.seo.ogImage} />}
       </Helmet>
 
@@ -156,6 +170,32 @@ export default function BlogPost() {
                   </button>
                 </div>
               </div>
+
+              {/* Related Articles & Service Connections */}
+              {relatedPosts.length > 0 && (
+                <section className="seo-related-inline" aria-label="Related journal articles and services">
+                  <h3>Continue reading studio system notes</h3>
+                  <div className="seo-related-grid">
+                    {relatedPosts.map((rel) => (
+                      <Link key={rel.slug} to={`/blog/${rel.slug}`} className="seo-related-card">
+                        <span>{rel.category}</span>
+                        <strong>{rel.title}</strong>
+                        <small>
+                          Read article <ArrowRight size={13} />
+                        </small>
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="seo-service-pills">
+                    <Link to="/services/website-development">Explore Website Development</Link>
+                    <Link to="/services/ai-automation">See AI Automation Solutions</Link>
+                    <Link to="/services/ai-agents">Explore Autonomous AI Agents</Link>
+                    <Link to="/services/ai-ugc-ads">See AI UGC Video Ads</Link>
+                    <Link to="/services/branding">Explore Brand Design Systems</Link>
+                    <Link to="/agency-partnership">For Agencies — White-Label Production</Link>
+                  </div>
+                </section>
+              )}
 
               {/* Related CTA */}
               <div style={{ marginTop: 40, display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>

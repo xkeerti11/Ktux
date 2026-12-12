@@ -68,11 +68,14 @@ export default function CaseStudyDetail() {
     );
   }
 
+  const relatedStudies = CASE_STUDIES_DATA.filter((c) => c.slug !== item.slug).slice(0, 3);
+
   return (
     <>
       <Helmet>
-        <title>{item.title} — Flagship Case Study | KTUX</title>
+        <title>{`${item.title} — Flagship Case Study | KTUX`}</title>
         <meta name="description" content={item.overview} />
+        <link rel="canonical" href={`https://www.ktux.me/case-studies/${item.slug}`} />
       </Helmet>
 
       <article style={{ background: '#09090B', color: '#FAFAF8', minHeight: '100vh' }}>
@@ -664,6 +667,34 @@ export default function CaseStudyDetail() {
               >
                 View More Projects
               </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="seo-related-band" aria-label="Related case studies and services">
+          <div className="site-container seo-related-container">
+            <div className="seo-related-head">
+              <span className="eyebrow">Related Engagements &amp; Capabilities</span>
+              <h2>Explore more system architectures &amp; studio services</h2>
+            </div>
+            <div className="seo-related-grid">
+              {relatedStudies.map((rel) => (
+                <Link key={rel.slug} to={`/case-studies/${rel.slug}`} className="seo-related-card">
+                  <span>{rel.industryTag}</span>
+                  <strong>{rel.title}</strong>
+                  <small>
+                    Inspect case study <ArrowUpRight size={13} />
+                  </small>
+                </Link>
+              ))}
+            </div>
+            <div className="seo-service-pills">
+              <Link to="/services/website-development">Website Development</Link>
+              <Link to="/services/ai-automation">AI Automation</Link>
+              <Link to="/services/ai-agents">Autonomous AI Agents</Link>
+              <Link to="/services/ai-ugc-ads">AI UGC Video Ads</Link>
+              <Link to="/services/branding">Brand Identity &amp; Design Systems</Link>
+              <Link to="/agency-partnership">White-Label Agency Partnership</Link>
             </div>
           </div>
         </section>

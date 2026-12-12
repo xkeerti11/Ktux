@@ -8,8 +8,14 @@ export default function AiUgcAds() {
         eyebrow: 'High-ROAS Marketing Systems',
         description:
           'Hyper-realistic AI user-generated content (UGC) video ads engineered for Meta, TikTok, and Instagram to slash ad production costs by 90% and scale conversion.',
+        canonicalPath: '/services/ai-ugc-ads',
         icon: '🎬',
         accent: '3-5X HIGHER CTR',
+        relatedLinks: [
+          { category: 'For Agencies', label: 'White-Label AI Creative Production Partnership for Agencies', to: '/agency-partnership' },
+          { category: 'Concept Showcase', label: 'AI UGC Video Ads Creative Engine Breakdown', to: '/case-studies/ai-ugc-video-ads' },
+          { category: 'Pipeline Audit', label: 'Turn Ad Traffic into Qualified B2B & Brand Pipeline', to: '/blog/traffic-to-qualified-pipeline-b2b-audit' },
+        ],
         problems: [
           'High production costs paying ₹25K–₹1L+ per traditional UGC creator video',
           'Slow turnaround times (2-4 weeks) making ad testing sluggish and expensive',
